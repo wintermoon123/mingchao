@@ -3,802 +3,318 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>重生之明朝官场 · 文官篇 / 武将篇</title>
-<meta name="description" content="明朝官场人格测试：文官篇与武将篇，各十五道处境题，五维星图与人物匹配。" />
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<title>重生之明朝官场｜明朝官场人格测试</title>
+<!-- radar-beta 自 Mermaid v11.6.0 起才支持，原 mermaid@10 无法渲染雷达图，故升至 @11 -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <style>
-:root{
-  --paper:#fbf9f4;
-  --card:#ffffff;
-  --ink:#242424;
-  --ink-soft:#4a4038;
-  --mute:#8a7a68;
-  --faint:#a89b8b;
-  --line:#e3d9cb;
-  --accent:#7b4f30;
-  --accent-soft:#a97c55;
-  --accent-wash:#f3ede4;
-  --seal:#9c3b30;
-  --serif:"Noto Serif SC","Songti SC","STSong",serif;
-  --sans:"Noto Sans SC",system-ui,-apple-system,"Microsoft Yahei",sans-serif;
-}
-body[data-chapter="military"]{
-  --accent:#465a62;
-  --accent-soft:#7d959c;
-  --accent-wash:#edf1f2;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:var(--sans);line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3,.serif{font-family:var(--serif);font-weight:600}
-.wrap{max-width:840px;margin:0 auto;padding:0 20px}
-.view{display:none}
-.view.on{display:block}
-
-/* ===================== 入口视图 ===================== */
-#entry{padding:64px 0 48px;text-align:center}
-.kicker{font-size:12px;letter-spacing:.34em;color:var(--faint);margin:0 0 20px}
-h1{font-size:clamp(28px,5.2vw,42px);letter-spacing:.12em;margin:0 0 12px;color:#4a3222}
-h1 .thin{display:block;font-size:13px;letter-spacing:.28em;color:var(--faint);font-weight:400;margin-top:14px;font-family:var(--sans)}
-.lead{max-width:580px;margin:0 auto;text-align:left;font-size:15px;color:var(--ink-soft);line-height:2.05}
-.lead p{margin:0}
-.lead p+p{margin-top:.9em}
-.lead-area{margin:34px auto 44px}
-
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 30px}
-.card{
-  position:relative;display:flex;flex-direction:column;text-align:left;
-  background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:28px 24px 22px;cursor:pointer;font:inherit;color:inherit;
-  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
-  box-shadow:0 2px 10px #0000000a;overflow:hidden;
-}
-.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent)}
-.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 30px #00000014;border-color:var(--accent);outline:none}
-.card-flag{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.card-tag{font-size:11px;letter-spacing:.2em;color:var(--mute)}
-.seal{
-  width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;
-  background:var(--seal);color:#fff6ef;border-radius:4px;
-  font-family:var(--serif);font-size:17px;letter-spacing:0;
-  box-shadow:0 1px 0 #00000012 inset;
-}
-.card h2{font-size:26px;margin:0 0 10px;letter-spacing:.1em;color:var(--ink)}
-.card-desc{font-size:14px;color:var(--ink-soft);line-height:1.95;margin:0 0 18px;min-height:80px}
-.card-dims{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--accent-wash);color:var(--accent);letter-spacing:.06em}
-.card-meta{font-size:12px;color:var(--faint);letter-spacing:.08em;padding-top:14px;border-top:1px solid var(--line);margin-top:auto}
-.card-go{margin-top:14px;font-size:14px;color:var(--accent);letter-spacing:.14em;font-family:var(--serif)}
-.card-go::after{content:" →"}
-
-.foot{font-size:12px;color:var(--faint);margin:6px 0 0;line-height:1.9}
-
-/* ===================== 答题视图 ===================== */
-#quiz{padding-bottom:70px}
-.qhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:34px 0 16px;border-bottom:1px solid var(--line)}
-.qhead h2{margin:0;font-size:20px;letter-spacing:.1em;color:var(--ink)}
-.qhead p{margin:6px 0 0;font-size:12px;color:var(--faint);letter-spacing:.08em}
-.back{border:none;background:none;font:inherit;font-size:13px;color:var(--mute);cursor:pointer;padding:6px 0;white-space:nowrap}
-.back:hover{color:var(--accent)}
-.progress{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:12px;background:var(--paper);padding:12px 0 10px;font-size:12px;color:var(--mute);letter-spacing:.06em}
-.track{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
-.track i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
-.question{margin:18px 0;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:12px;transition:border-color .2s,box-shadow .2s}
-.question.miss{border-color:#c0504d;box-shadow:0 0 0 3px #c0504d14}
-.q-title{font-family:var(--serif);font-size:16px;margin:0 0 14px;color:#3b2c20;line-height:1.7}
-.q-title b{color:var(--faint);font-weight:400;margin-right:8px;font-family:var(--sans);font-size:13px}
-.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;margin:2px 0;border-radius:8px;cursor:pointer;transition:background .16s;font-size:14.5px;color:var(--ink-soft);line-height:1.7}
-.opt:hover{background:var(--accent-wash)}
-.opt input{appearance:none;-webkit-appearance:none;width:15px;height:15px;flex:0 0 15px;margin:5px 0 0;border:1px solid #c9b8a4;border-radius:50%;background:#fff;position:relative;cursor:pointer}
-.opt input:checked{border-color:var(--accent);background:var(--accent)}
-.opt input:checked::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#fff}
-.opt input:focus-visible{outline:2px solid var(--accent-soft);outline-offset:2px}
-.opt:has(input:checked){background:var(--accent-wash);color:#332a22}
-#submit{padding:14px 0;width:100%;max-width:340px;margin:32px auto 0;display:block;border:none;border-radius:10px;background:var(--accent);color:#fff;font:inherit;font-size:15px;letter-spacing:.18em;cursor:pointer;transition:opacity .2s}
-#submit:hover{opacity:.9}
-
-/* ===================== 结果视图 ===================== */
-#result{padding-bottom:70px}
-#result h2{text-align:center;font-size:22px;letter-spacing:.12em;margin:40px 0 6px}
-.result-sub{text-align:center;font-size:12px;color:var(--faint);letter-spacing:.16em;margin:0 0 26px}
-.result-top{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
-.score-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
-.score-panel h3{margin:0 0 16px;font-size:14px;letter-spacing:.1em;color:var(--accent);font-family:var(--serif)}
-.dim-row{margin:0 0 14px}
-.dim-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:5px}
-.dim-head span{color:var(--ink-soft);letter-spacing:.06em;font-family:var(--serif);font-size:14px}
-.dim-head b{color:var(--accent);font-size:13px;font-variant-numeric:tabular-nums;font-weight:500}
-.dim-bar{height:5px;background:var(--accent-wash);border-radius:3px;overflow:hidden}
-.dim-bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--accent-soft),var(--accent));transition:width .5s ease}
-.dim-desc{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.75}
-.radar-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px 8px}
-.radar-cap{font-size:11px;letter-spacing:.22em;color:var(--faint);text-align:center;margin-bottom:2px}
+*{box-sizing:border-box;font-family:system-ui, -apple-system, "Microsoft Yahei", sans-serif;}
+body{max-width:800px;margin:2rem auto;padding:0 1rem;color:#222;background:#fbf9f4;line-height:1.6}
+h1{text-align:center;color:#5c3c24}
+.question{margin:1.5rem 0;padding:1rem;background:#fff;border-radius:10px;box-shadow:0 1px 4px #00000010}
+.q-title{font-weight:600;margin-bottom:0.8rem}
+.opt{display:block;margin:0.4rem 0;cursor:pointer;padding:0.4rem;border-radius:6px}
+.opt:hover{background:#f3ede4}
+#submit{padding:0.8rem 2rem;border:none;border-radius:8px;background:#7b4f30;color:#fff;font-size:1rem;cursor:pointer;margin:1rem auto;display:block}
+#result{margin-top:2rem;display:none}
+.radar-box{background:#fff;padding:1rem;border-radius:10px;border:1px solid #efe7db}
+.match-card{background:#fff;padding:1.2rem;border-radius:10px;margin:1rem 0;border:1px solid #efe7db}
+/* 结果区：左分数 / 右雷达图 */
+.result-top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1rem;align-items:start;margin:1rem 0}
+.score-panel{background:#fff;padding:1rem 1.2rem;border-radius:10px;border:1px solid #efe7db}
+.score-panel h3{margin:0 0 1rem;font-size:1rem;color:#5c3c24}
+.dim-row{margin:0 0 0.9rem}
+.dim-head{display:flex;justify-content:space-between;align-items:baseline;font-size:0.88rem;margin-bottom:0.32rem}
+.dim-head span{color:#4a4038}
+.dim-head b{color:#7b4f30;font-size:0.9rem;font-variant-numeric:tabular-nums}
+.dim-bar{height:6px;background:#f1e9dd;border-radius:3px;overflow:hidden}
+.dim-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#a97c55,#7b4f30)}
+.dim-desc{font-size:0.78rem;color:#9a8a76;margin-top:0.32rem;line-height:1.5}
+.radar-cap{font-size:0.78rem;letter-spacing:0.12em;color:#8a7a68;text-align:center;margin-bottom:0.5rem}
 #radar svg{display:block;margin:0 auto;max-width:100%;height:auto;overflow:hidden}
-.match-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin:18px 0 0;position:relative;overflow:hidden}
-.match-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
-.match-cap{font-size:11px;letter-spacing:.24em;color:var(--faint);margin:0 0 10px}
-.match-name-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 4px}
-.match-name{font-family:var(--serif);font-size:26px;color:var(--accent);margin:0;letter-spacing:.06em}
-.match-sim{font-size:12px;color:var(--mute);letter-spacing:.06em}
-.match-desc{font-size:14.5px;color:var(--ink-soft);line-height:2;margin:12px 0 10px;text-align:justify}
-.baike{
-  display:inline-block;font-size:11.5px;letter-spacing:.08em;color:var(--accent);
-  text-decoration:none;border-bottom:1px solid currentColor;opacity:.82;transition:opacity .18s;
-}
-.baike:hover{opacity:1}
-.baike::after{content:" ↗";font-size:10px}
-.near-wrap{margin:20px 0 0;padding-top:16px;border-top:1px dashed var(--line)}
-.near-cap{font-size:11px;letter-spacing:.24em;color:var(--faint);margin:0 0 12px}
-.near-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.near-item{background:var(--accent-wash);border-radius:10px;padding:14px 16px 12px;display:flex;flex-direction:column}
-.near-item .baike{align-self:flex-start;margin-top:auto}
-.near-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.near-head b{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);letter-spacing:.06em}
-.near-head span{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
-.near-bio{font-size:12.8px;color:var(--mute);line-height:1.9;margin:7px 0 9px}
-.note{font-size:11.5px;color:var(--faint);text-align:center;margin:10px 0 0;line-height:1.8}
-.result-actions{display:flex;gap:12px;justify-content:center;margin:34px 0 0;flex-wrap:wrap}
-.btn{border-radius:9px;font:inherit;font-size:14px;cursor:pointer;padding:11px 26px;letter-spacing:.12em;transition:.18s}
-.btn-primary{border:none;background:var(--accent);color:#fff}
-.btn-primary:hover{opacity:.9}
-.btn-ghost{border:1px solid #c9b8a4;background:#fff;color:var(--accent)}
-.btn-ghost:hover{background:var(--accent-wash)}
-
-@media(max-width:760px){
-  .cards{grid-template-columns:1fr}
-  .result-top{grid-template-columns:1fr}
-  .radar-box{order:-1}
-  .lead-area{margin:26px auto 32px}
-  .card-desc{min-height:0}
-  .qhead{padding-top:22px}
-  .question{padding:16px 16px}
-  .near-list{grid-template-columns:1fr}
-  .match-card{padding:20px 18px}
-}
-@media(prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important}
+@media(max-width:700px){.result-top{grid-template-columns:1fr}}
+.note{font-size:0.85rem;color:#8a7a68;text-align:center;margin:0.4rem 0 0}
+/* 开始页 */
+#intro{text-align:center;padding:3.2rem 1rem 2.5rem}
+.intro-kicker{font-size:0.78rem;letter-spacing:0.28em;color:#9a8a76;margin:0 0 2.2rem}
+.intro-title{font-size:2.5rem;color:#5c3c24;margin:0 0 0.7rem;letter-spacing:0.08em;font-weight:600}
+.intro-lead{max-width:520px;margin:0 auto 2.2rem;color:#4a4038;line-height:1.95;text-align:left;font-size:0.95rem}
+.intro-stats{display:flex;max-width:520px;margin:0 auto 2.4rem;border-top:1px solid #e3d9cb;border-bottom:1px solid #e3d9cb}
+.intro-stat{flex:1;padding:1.1rem 0.3rem}
+.intro-stat + .intro-stat{border-left:1px solid #e3d9cb}
+.intro-stat b{display:block;font-size:1.6rem;color:#7b4f30;font-weight:600;line-height:1.2}
+.intro-stat span{font-size:0.78rem;color:#8a7a68}
+#start{padding:0.9rem 3rem;border:none;border-radius:8px;background:#7b4f30;color:#fff;font-size:1.05rem;cursor:pointer;letter-spacing:0.12em}
+#start:hover{background:#664026}
+.intro-foot{margin:2.2rem 0 0;font-size:0.78rem;color:#a09485}
+.quiz-head{text-align:center;color:#8a7a68;font-size:0.85rem;letter-spacing:0.12em;margin:1.8rem 0 0.5rem}
+#restart{padding:0.6rem 1.8rem;border:1px solid #c9b8a4;border-radius:8px;background:#fff;color:#7b4f30;font-size:0.9rem;cursor:pointer;display:block;margin:1.5rem auto 0}
+#restart:hover{background:#f3ede4}
+@media(max-width:480px){
+  .intro-title{font-size:1.9rem}
+  .intro-lead{font-size:0.9rem}
+  .intro-stat b{font-size:1.3rem}
+  #start{padding:0.8rem 2.2rem}
 }
 </style>
 </head>
 <body>
-
-<!-- ===================== 视图：入口选篇 ===================== -->
-<section id="entry" class="view on">
-  <div class="wrap">
-    <p class="kicker">明朝官场人格测试</p>
-    <h1>重生之明朝官场<span class="thin">文官篇 · 武将篇</span></h1>
-    <div class="lead-area">
-      <div class="lead">
-        <p>大明三百年，有人站在朝堂上说话，有人站在城头上守夜。</p>
-        <p>同一个王朝，两条完全不同的活法：一条要把话说出口，一条要把仗打赢。选一条路，答完十五问，看你会落在哪一类人里。</p>
-      </div>
-    </div>
-
-    <div class="cards">
-      <button class="card" data-enter="civil" style="--accent:#7b4f30;--accent-soft:#a97c55;--accent-wash:#f3ede4">
-        <div class="card-flag">
-          <span class="card-tag">科举 · 朝堂</span>
-          <span class="seal">文</span>
-        </div>
-        <h2>文官篇</h2>
-        <p class="card-desc">自翰林而至部院，你面对的是奏疏、党争、钱粮与民心。话该怎么说，事该怎么成，人该怎么护。</p>
-        <div class="card-dims">
-          <span class="chip">风骨</span><span class="chip">吏才</span><span class="chip">权变</span><span class="chip">民望</span><span class="chip">文望</span>
-        </div>
-        <div class="card-meta">15 道处境题 · 5 个维度 · 30 位文臣</div>
-        <div class="card-go">入朝为官</div>
-      </button>
-
-      <button class="card" data-enter="military" style="--accent:#465a62;--accent-soft:#7d959c;--accent-wash:#edf1f2">
-        <div class="card-flag">
-          <span class="card-tag">卫所 · 边镇</span>
-          <span class="seal">武</span>
-        </div>
-        <h2>武将篇</h2>
-        <p class="card-desc">世袭卫所，或行伍起身，你面对的是敌骑、粮道、军心与朝廷。仗该怎么打，人该怎么带，命该怎么押。</p>
-        <div class="card-dims">
-          <span class="chip">勇烈</span><span class="chip">韬略</span><span class="chip">治戎</span><span class="chip">恩义</span><span class="chip">持重</span>
-        </div>
-        <div class="card-meta">15 道处境题 · 5 个维度 · 30 位武将</div>
-        <div class="card-go">披甲出征</div>
-      </button>
-    </div>
-
-    <p class="foot">本测试参考《明史》公开史料整理，仅供娱乐，不作严肃史学定论。</p>
+<section id="intro">
+  <h1 class="intro-title">重生之明朝官场</h1>
+  <p class="intro-kicker">明朝官场人格测试</p>
+  <p class="intro-lead">有人以死直谏，有人埋头补漏，有人周旋其间，有人抽身归去。十五道处境题，看你会落在哪一类人里。</p>
+  <div class="intro-stats">
+    <div class="intro-stat"><b>15</b><span>道处境题</span></div>
+    <div class="intro-stat"><b>5</b><span>种为官之道</span></div>
+    <div class="intro-stat"><b>30</b><span>位明朝人物</span></div>
   </div>
+  <button id="start">开始作答</button>
+  <p class="intro-foot">本测试参考《明史》公开史料整理，仅供娱乐，不作严肃史学定论。</p>
 </section>
 
-<!-- ===================== 视图：答题 ===================== -->
-<section id="quiz" class="view">
-  <div class="wrap">
-    <div class="qhead">
-      <div>
-        <h2 id="quiz-title">文官篇</h2>
-        <p id="quiz-sub">十五问 · 答完即可见分晓</p>
-      </div>
-      <button class="back" data-back>← 换一篇</button>
-    </div>
-    <div class="progress">
-      <span id="progress-text">已答 0 / 15</span>
-      <div class="track"><i id="progress-fill"></i></div>
-    </div>
-    <div id="quiz-list"></div>
-    <button id="submit">查看我的大明画像</button>
-  </div>
+<section id="quiz-page" style="display:none">
+  <p class="quiz-head">十五问 · 答完即可见分晓</p>
+  <div id="quiz"></div>
+  <button id="submit">查看我的大明画像</button>
 </section>
 
-<!-- ===================== 视图：结果 ===================== -->
-<section id="result" class="view">
-  <div class="wrap">
-    <h2 id="result-title">你的明代文臣画像</h2>
-    <p class="result-sub" id="result-sub">文官篇 · 五维星图</p>
-    <div class="result-top">
-      <div class="score-panel" id="dim-info"></div>
-      <div class="radar-box">
-        <div class="radar-cap">五维星图</div>
-        <div id="radar"></div>
-      </div>
-    </div>
-    <div class="match-card" id="match-info"></div>
-    <p class="note">相似度按五维形状计算，人物评价为通俗化概括，仅供娱乐。</p>
-    <div class="result-actions">
-      <button class="btn btn-primary" id="again">再答一遍</button>
-      <button class="btn btn-ghost" id="switch">换另一篇</button>
+<div id="result">
+  <h2>✦ 你的明代官员画像</h2>
+  <div class="result-top">
+    <div class="score-panel" id="dim-info"></div>
+    <div class="radar-box">
+      <div class="radar-cap">五维星图</div>
+      <div id="radar"></div>
     </div>
   </div>
-</section>
+  <div class="match-card" id="match-info"></div>
+  <p style="text-align:center;color:#777;margin-top:2rem">大明三百年，朝堂风云起落。这张星图只是一面镜子。</p>
+  <button id="restart">重新作答</button>
+</div>
 
 <script>
-/* ==========================================================================
-   两篇的配置：维度、题目、人物库
-   维度顺序即雷达图轴顺序，人物的 p 数组按同一顺序排列
-   ========================================================================== */
-const CHAPTERS = {
-  /* ------------------------------ 文官篇 ------------------------------ */
-  civil: {
-    id: "civil",
-    name: "文官篇",
-    sub: "十五问 · 朝堂上的活法",
-    resultTitle: "你的明代文臣画像",
-    resultSub: "文官篇 · 五维星图",
-    footer: "大明三百年，朝堂风云起落。这张星图只是一面镜子。",
-    dims: [
-      {key:"FG", name:"风骨", hi:"你的第一反应是「这话总得有人说」。气节是你立身的根，也是你最容易被折断的地方。", mid:"你有底线，但知道什么时候不该把话说死；该硬时硬，该留时留。", lo:"你更愿意把事情办成，而不是把姿态摆足；锋芒收在袖子里。"},
-      {key:"LC", name:"吏才", hi:"账、粮、刑名、章程，你上手就能理清；你是那种「离了你这一摊就转不动」的人。", mid:"你能办事，但不以事务见长；复杂局面里，你更信人，而不是信制度。", lo:"你不耐烦看账本和条陈，宁可把事交给懂行的人。"},
-      {key:"QB", name:"权变", hi:"你懂人情、懂时机、懂谁会点头谁会拦；刀不必出鞘，事也能办成。", mid:"你会周旋，但不以此为业；能用则用，不屑则弃。", lo:"你不太会绕弯，也不愿意绕；宁可直接撞一次，省得来回磨。"},
-      {key:"MW", name:"民望", hi:"你算账时先算百姓那一栏；你知道名声不在朝堂，在田埂上。", mid:"你在意民生，但不会为它赌上整个仕途。", lo:"你更关注大局与成法，百姓的苦在你眼里是账上的一行数字。"},
-      {key:"WW", name:"文望", hi:"你信文字比官位活得久；一部书、一批门生，是你的另一条命。", mid:"你读书写字有兴致，但不拿它当安身立命的根本。", lo:"你不太在乎后人怎么评你的文章，只在乎任上办成了什么。"}
-    ],
-    questions: [
-      {q:"朝堂上有积年弊政，群臣都看见，却无人开口。你的第一反应？", o:[
-        ["当廷上疏，指名指斥，不计后果","FG"],
-        ["先调旧档、核钱粮，摸清弊根在哪","LC"],
-        ["托人递话给当权者，换个名目把事办下来","QB"],
-        ["把民间因这项弊政多缴的每一斗米写进奏疏","MW"],
-        ["著文立说，让士林清议替你施压","WW"]
-      ]},
-      {q:"你被派去收拾一个亏空多年、盗匪出没的府。到任先做什么？", o:[
-        ["清丈田亩、核账清欠，重立税粮章程","LC"],
-        ["先办几个积年蠹吏，立威明法","FG"],
-        ["拜会豪族与卫所，把地方关系理顺再动手","QB"],
-        ["开仓赈济、缓征旧欠，先让百姓活得下去","MW"],
-        ["修学舍、请名师、纂方志，先正一地风气","WW"]
-      ]},
-      {q:"同僚拉你入一派，承诺日后互相照应。", o:[
-        ["当面回绝，不结党，是非照章办理","FG"],
-        ["不表态，公事上只认章程和账目","LC"],
-        ["表面敷衍，两边都留一线","QB"],
-        ["借这层关系，把本府的赈粮争下来","MW"],
-        ["与同好结文社、讲学论道，另立清议","WW"]
-      ]},
-      {q:"皇帝要修一座劳民伤财的工程，你预计后患很大。", o:[
-        ["连上数疏死谏，触怒龙颜也在所不惜","FG"],
-        ["算出工料、民夫、耗银，呈一本细账让他自己看","LC"],
-        ["拖、缓、改，把工期和规模悄悄压下来","QB"],
-        ["请求以工代赈，让受灾的百姓有饭吃","MW"],
-        ["写赋、写记，把民间苦状传出去","WW"]
-      ]},
-      {q:"你手上只有一个举荐名额，给谁？", o:[
-        ["荐一个有学问、能入翰林的门生","WW"],
-        ["荐一个刚直清廉、却不讨上司喜欢的人","FG"],
-        ["荐一个会算账、能扛事的干吏","LC"],
-        ["荐一个八面玲珑、能替你挡事的人","QB"],
-        ["荐一个在地方有口碑、真办过赈灾的人","MW"]
-      ]},
-      {q:"一桩大案牵涉勋贵，案卷落到你手里。", o:[
-        ["只求不冤一个百姓，其余从轻","MW"],
-        ["依律据实判，不避权贵","FG"],
-        ["先把人证、账目做扎实，办成铁案","LC"],
-        ["先探上方口风，拿捏分寸再定","QB"],
-        ["自知办不动，称病辞差，回乡著书","WW"]
-      ]},
-      {q:"你的奏疏得罪了权贵，对方开始查你的旧账。", o:[
-        ["主动上门周旋，把火先熄了","QB"],
-        ["坦然待之，把话再说明白一次","FG"],
-        ["先把任内账目文卷整理清楚，让人查不出错","LC"],
-        ["先安置受牵连的下属与百姓，再谈自己","MW"],
-        ["从此少言政事，闭门修书","WW"]
-      ]},
-      {q:"地方大灾，国库拿不出钱。", o:[
-        ["上书请蠲免赋税，为民力争","FG"],
-        ["核仓储、查截留、算漕运，把能省的钱挤出来","LC"],
-        ["找富户盐商劝捐，许他们日后方便","QB"],
-        ["设粥厂、收流民、掩埋尸首，一件件做实","MW"],
-        ["把灾情记成书，留一份实录给后世","WW"]
-      ]},
-      {q:"你被点为考官，有人递来重礼求关照。", o:[
-        ["退礼，仍按文章高下取士","LC"],
-        ["原封退回，并当众说明","FG"],
-        ["婉拒，但另荐那家子弟一个闲职，人情不撕破","QB"],
-        ["借机多举几个寒门苦读的考生","MW"],
-        ["只凭文采取士，选几个真能文的才子","WW"]
-      ]},
-      {q:"入阁的机会来了，但要在一件事上让步。", o:[
-        ["先让一步进去，再慢慢找机会","QB"],
-        ["不让，宁可在外继续做地方官","FG"],
-        ["让，但把条件写进章程，换一件更大的事","LC"],
-        ["让，条件是先减掉一项苛捐","MW"],
-        ["不去，中枢太吵，不如去国子监讲学","WW"]
-      ]},
-      {q:"你的下属贪墨，背后有人撑腰。", o:[
-        ["调账、查库、封卷，按程序办成","LC"],
-        ["立即弹劾，连撑腰的人一并点出来","FG"],
-        ["先私下敲打，让他自己辞官","QB"],
-        ["追回赃款，先补给受灾的百姓","MW"],
-        ["不愿卷入，调去闲职，专心修史","WW"]
-      ]},
-      {q:"皇帝性情多疑，动辄廷杖。你上奏的分寸是？", o:[
-        ["该说的照说，字字不删","FG"],
-        ["只讲数据与成例，不讲大道理","LC"],
-        ["挑他高兴的时候说，话说得软","QB"],
-        ["只说与百姓生死相关的那几句","MW"],
-        ["少说，多写，把话留在书里","WW"]
-      ]},
-      {q:"士林推你为清议领袖，要你带头批评朝政。", o:[
-        ["欣然应下，办讲会、刻文集","WW"],
-        ["带头，骂得越直越好","FG"],
-        ["不带头，但把批评写成条陈，附上改法","LC"],
-        ["婉拒，清议得罪人，不如做实事","QB"],
-        ["带头，但只讲民生，不讲人事","MW"]
-      ]},
-      {q:"后世会怎么记你，你更在意哪一种？", o:[
-        ["某地百姓立祠，年年有人烧香","MW"],
-        ["一代直臣，因言获罪，名留青史","FG"],
-        ["治世能臣，账清政举，一方安定","LC"],
-        ["三朝元老，善始善终，门生满朝","QB"],
-        ["文集传世，后人称一声「先生」","WW"]
-      ]},
-      {q:"如果结局由你落笔，你希望是哪一种？", o:[
-        ["调任之日，百姓塞道相送；数年后当地给你立了生祠，年节有人添香","MW"],
-        ["生前几起几落，身后得谥「忠介」，史书上留一句「始终不肯低头」","FG"],
-        ["致仕后主讲书院，一部书稿刻成，士林奉为定本","WW"],
-        ["告老还乡，儿孙绕膝；朝中门生故旧遍布，遇事仍有人来问你的意思","QB"],
-        ["卸任时库有余粮、狱无积案，属吏把你送到城外十里","LC"]
-      ]}
-    ],
-    chars: [
-      {n:"方孝孺", p:[10,4,1,4,7], d:"建文朝的硬骨头，不肯草诏，一字不让，十族相随。", b:"宁海人，宋濂弟子，建文帝的师傅。靖难兵起，他起草讨燕诏书；南京城破后拒为朱棣草即位诏，被诛十族，死者八百余人。明代士人「以死守节」的样子，多半是从他这里取的。"},
-      {n:"刘基", p:[5,7,9,4,8], d:"定天下的谋臣，算得准、看得远，也写得好。", b:"青田人，元末进士，后佐朱元璋定天下。鄱阳湖、平江诸役，他多在帐中定策，与宋濂并称开国文宗；官至御史中丞，封诚意伯。晚年遭猜忌，忧愤而卒，著有《郁离子》。"},
-      {n:"宋濂", p:[4,4,3,4,10], d:"开国文宗，教太子、修国史，一生以文章立身。", b:"浦江人，明初文坛领袖。太子朱标的老师，总裁《元史》，一代典章多出其手。洪武十三年因胡惟庸案牵连，流放茂州，途中病卒。"},
-      {n:"李善长", p:[3,9,8,4,4], d:"开国辅政，定制度、理钱粮，把王朝的架子搭起来。", b:"定远人。朱元璋打天下时的「萧何」，转输粮饷、厘定制度，洪武三年封韩国公，位居功臣之首。晚年因胡惟庸案被赐死，全家获罪。"},
-      {n:"齐泰", p:[8,4,2,3,4], d:"建文忠臣，力主削藩，事败不屈。", b:"洪武朝进士，建文朝兵部尚书。与黄子澄力主削藩，燕王起兵后主持军事，屡战屡败。南京陷落后被执，不屈而死。"},
-      {n:"夏原吉", p:[4,10,6,8,3], d:"五朝理财，账算到分毫，饿着肚子也把国库撑住。", b:"湘阴人，历仕五朝，掌户部二十余年。永乐北征、郑和下西洋、营建北京的钱粮，都从他手里过。曾因谏阻北征下狱，仁宗即位即复职。"},
-      {n:"杨士奇", p:[5,8,9,6,7], d:"仁宣之治的老成首辅，话说得软，人护得住。", b:"泰和人，「三杨」之首。历仕四朝，仁宣之治的实际主持者；为人宽厚，善在皇帝与言官之间调护，卒赠太师。"},
-      {n:"杨荣", p:[4,8,9,4,6], d:"机敏善断，随驾北征，边报一到就能拿出主意。", b:"建安人，「三杨」之一。机敏善断，永乐五次北征常随驾参赞军务，边报一到就能拿出应对；历仕五朝，与杨士奇并称。"},
-      {n:"杨溥", p:[3,5,6,4,8], d:"狱中十年不改其志，沉静持重，朝中长者。", b:"石首人，「三杨」之一。因东宫事系诏狱十年，狱中读书不辍。出狱后入内阁，性情沉静，遇事不争，人称「南杨」。"},
-      {n:"解缙", p:[8,6,2,4,9], d:"才气压人，心直口快，主编《永乐大典》，也栽在嘴上。", b:"吉水人，洪武进士。才气纵横，永乐朝任翰林学士，总裁《永乐大典》。因议立储、直言犯忌，下狱而死，年四十七。"},
-      {n:"于谦", p:[9,8,4,9,5], d:"土木之变后独守京师，社稷为重，君为轻。", b:"钱塘人。土木之变后力排南迁之议，拥立景帝，率军民打赢北京保卫战，使明朝得以续命。天顺复辟后被杀，成化朝平反，谥忠肃。"},
-      {n:"王翱", p:[8,8,4,6,3], d:"吏部老臣，铨选只认公论，不认人情。", b:"盐山人，永乐进士，历仕七朝。掌吏部十余年，铨选只问公论，不接私谒，门无杂宾。卒谥忠肃。"},
-      {n:"李贤", p:[5,8,8,5,5], d:"夺门之后收拾残局，沉稳补漏，不与人争锋。", b:"邓州人，宣德进士。夺门之变后入内阁，天顺朝为首辅，力主宽宥、稳住朝局，与石亨、曹吉祥相抗。卒谥文达。"},
-      {n:"王恕", p:[9,6,3,7,4], d:"成化年间第一直臣，弹章一封接一封。", b:"三原人，正统进士。成化朝任南京兵部尚书，后掌吏部，弹劾权贵不避亲故，时谚「两京十二部，独有一王恕」。"},
-      {n:"丘濬", p:[4,8,4,5,9], d:"学问淹博，讲经世致用，一部《大学衍义补》写到民生。", b:"琼山人，景泰进士，官至礼部尚书、文渊阁大学士。著《大学衍义补》，把经义一路落到钱粮、水利、刑名上，是明代经世之学的开山。"},
-      {n:"刘大夏", p:[8,8,4,8,4], d:"清廉敢言，惜民力、治军务，敢烧掉旧账。", b:"华容人，弘治朝兵部尚书。清廉敢言，力主裁抑宦官、节省民力；相传曾藏匿郑和下西洋的海图，使宝船旧档不传。"},
-      {n:"王阳明", p:[6,7,7,6,9], d:"讲学、平叛、治地方，一条心学贯到底。", b:"余姚人，正德朝巡抚南赣，平漳南、横水诸寇；宁王朱宸濠反，他三十五日平定。创心学，讲「知行合一」，封新建伯，谥文成。"},
-      {n:"李东阳", p:[3,5,10,3,8], d:"刘瑾乱政时周旋其间，护住一批人，也背了骂名。", b:"茶陵人，弘治、正德间内阁首辅。刘瑾用事时委蛇周旋，救护正人，也因此在清议中背了骂名。诗文领袖，茶陵派宗主。"},
-      {n:"唐寅", p:[3,1,2,2,9], d:"才气压不住，看透官场，索性卖画为生。", b:"吴县人。弘治十一年应天府乡试第一，次年赴京会试牵涉科场案被黜。绝意仕进，以卖画为生，诗书画皆能，一生落拓。"},
-      {n:"海瑞", p:[10,7,1,10,3], d:"抬棺上疏，清廉到极点，百姓叫他海青天。", b:"琼山人。嘉靖末年上《治安疏》，直斥皇帝，抬棺自随。历任淳安知县、应天巡抚，清廉刚直到不近人情，民间称「海青天」。"},
-      {n:"徐阶", p:[3,8,10,4,6], d:"忍二十年，等一个机会扳倒严嵩。", b:"松江华亭人。嘉靖朝在严嵩手下忍了十余年，最终授意御史弹劾，一举扳倒严嵩。隆庆初为首辅，后为高拱所逐，致仕归里。"},
-      {n:"杨慎", p:[6,3,1,4,10], d:"状元之子，大礼议里不肯低头，流放云南三十年。", b:"新都人，正德六年状元，杨廷和之子。大礼议中率群臣左顺门哭谏，两次廷杖，流放云南永昌卫三十余年，著述极富。"},
-      {n:"张居正", p:[5,10,10,4,6], d:"一条鞭法、考成法，把快散架的王朝硬拧回来。", b:"江陵人。万历初年为首辅十年，行考成法、清丈田亩、推一条鞭法，国库赖以充实，边事亦振。身后被抄家，子弟获罪。"},
-      {n:"申时行", p:[3,6,9,4,6], d:"首辅里的和事人，两边劝，求一个不出事。", b:"长洲人，嘉靖四十一年状元。万历朝首辅，主张「和衷」，在皇帝、宦官与言官之间调停，只求不出事。后遭清议攻讦，致仕。"},
-      {n:"袁可立", p:[8,6,6,7,5], d:"刚直而不鲁莽，办海防、理冤狱，文武都拿得起。", b:"睢州人，万历十七年进士。曾任登莱巡抚，经理海防、联络东江，敢任事也敢担责；为官刚直，屡黜屡起，卒于崇祯六年。"},
-      {n:"杨涟", p:[10,4,1,7,5], d:"弹劾魏忠贤二十四罪，下狱不屈而死。", b:"应山人，万历进士，官至左副都御史。天启四年上疏劾魏忠贤二十四大罪，下诏狱，受酷刑而死。崇祯初平反，谥忠烈。"},
-      {n:"高拱", p:[7,9,9,4,5], d:"能办事也能斗人，权谋与吏才都在他手上。", b:"新郑人，嘉靖进士。隆庆朝首辅兼掌吏部，办事果决，主持「俺答封贡」以安边；与张居正相争，万历初被逐归。"},
-      {n:"徐光启", p:[5,8,5,7,9], d:"算农政、译西学、练新军，务实到骨子里。", b:"上海人，万历进士。与利玛窦合译《几何原本》，主持修历，著《农政全书》；崇祯朝官至礼部尚书、文渊阁大学士，主张练兵用炮。"},
-      {n:"顾宪成", p:[8,4,5,6,9], d:"东林书院的主讲，清议领袖，一句话能定人清浊。", b:"无锡人。因争国本、廷推阁臣被削籍，归里修复东林书院，讲学之余议论朝政，「东林党」之名由此而起。"},
-      {n:"史可法", p:[8,5,4,8,6], d:"南明孤臣，守扬州，城破身死。", b:"祥符人，崇祯进士。南明弘光朝督师扬州，清军南下，城破被执，不屈而死。扬州梅花岭有其衣冠冢。"}
-    ]
-  },
+// startOnLoad 必须为 false：雷达图内容在用户提交后才生成。
+// 用 mermaid.render() 手动渲染，避免 .mermaid 元素被标记 data-processed 后
+// 二次提交时雷达图不刷新；同时保证 CDN 不可用时页面其余部分仍可运行。
+if (typeof mermaid !== "undefined") {
+  mermaid.initialize({startOnLoad:false});
+}
+let radarSeq = 0;
 
-  /* ------------------------------ 武将篇 ------------------------------ */
-  military: {
-    id: "military",
-    name: "武将篇",
-    sub: "十五问 · 边镇上的活法",
-    resultTitle: "你的明代武将画像",
-    resultSub: "武将篇 · 五维星图",
-    footer: "边关三百年，烽火未曾真熄。这张星图只是一面镜子。",
-    dims: [
-      {key:"YL", name:"勇烈", hi:"你的第一反应是「打」。血性和胆量是你最锋利的兵器，也是最容易让你孤军深入的地方。", mid:"该冲的时候你敢冲，但不会为了勇名把整营人押上去。", lo:"你更愿意用布置和耐心赢，而不是用命去换。"},
-      {key:"TL", name:"韬略", hi:"你先看地形、粮道、敌将的脾气，再决定打不打；你赢在开战之前。", mid:"你会算计，但也会被战场上的血气推着走。", lo:"你不太信奇谋，信的是阵列、军纪和一口气。"},
-      {key:"ZR", name:"治戎", hi:"你练得出兵、立得住法、续得上粮；你的军队是可以被复制的。", mid:"你管得住军纪，但不以练兵见长。", lo:"你带的是「能打的人」，不是「能打的军」。"},
-      {key:"EY", name:"恩义", hi:"士卒愿意替你死，因为你肯和他们一起挨饿；恩义是你最后一张底牌。", mid:"你体恤部下，但不会让军法向人情让步。", lo:"你信军法多过信人情；威立起来了，人心自然会跟。"},
-      {key:"CZ", name:"持重", hi:"你不打没把握的仗，先立于不败，再等对方犯错；你守得住，也熬得起。", mid:"你会等，但不会一直等；时机到了，你也敢动。", lo:"你愿意赌，赌赢了封侯，赌输了全军。"}
-    ],
-    questions: [
-      {q:"你初到边镇，探马报：敌骑数千，距城三十里。", o:[
-        ["点齐精锐出城，趁其未列阵冲一阵","YL"],
-        ["先占山口、设伏，诱其深入","TL"],
-        ["闭门固守，先查烽燧、军械、粮草","ZR"],
-        ["先遣人护城外百姓入堡，再议战守","EY"],
-        ["按兵不动，飞报镇巡，等援军与军令","CZ"]
-      ]},
-      {q:"你接手一支欠饷三月、军纪废弛的卫所军。", o:[
-        ["当众斩几个抢掠者，先把军法立起来","ZR"],
-        ["把俸银家产垫进去补饷，与士卒同食","EY"],
-        ["拉出去打一场小仗，用胜仗把气提起来","YL"],
-        ["上疏请饷、请撤，不拿这支兵去赌","CZ"],
-        ["先摸清地形与敌情，再决定怎么用这支兵","TL"]
-      ]},
-      {q:"你带兵最看重什么？", o:[
-        ["士卒肯为你死","EY"],
-        ["敢战，闻鼓而进，退者斩","YL"],
-        ["算得清，打得赢，死伤要少","TL"],
-        ["令行禁止，营伍整齐，粮道不断","ZR"],
-        ["不败，能守住，能等到最后","CZ"]
-      ]},
-      {q:"一场仗打到僵持，部将请战。", o:[
-        ["分兵绕后，断其粮道","TL"],
-        ["亲率亲兵冲中军，一战定局","YL"],
-        ["轮番更替、昼夜骚扰，把对方熬垮","ZR"],
-        ["先敛兵入营，犒赏伤卒，稳住军心","EY"],
-        ["收兵据险，不赌这一仗","CZ"]
-      ]},
-      {q:"朝廷催战催得急，你判断时机未到。", o:[
-        ["全军出击，趁士气正盛","YL"],
-        ["打一场小胜交差，主力不动","TL"],
-        ["把军中实情写成详报，请朝廷派人来验","ZR"],
-        ["士卒已疲，先补饷休整，再谈进兵","EY"],
-        ["抗命不战，宁可事后领罪","CZ"]
-      ]},
-      {q:"你的部将掳掠百姓，按军法当斩，他是你起家的老兄弟。", o:[
-        ["斩，军法不可废","ZR"],
-        ["打军棍、降职，留他一条命","EY"],
-        ["让他把抢的东西还回去，戴罪立功","TL"],
-        ["押送有司，按律处置，不私自治军","CZ"],
-        ["带他去阵前，用一场硬仗把命赎回来","YL"]
-      ]},
-      {q:"敌军据险而守，强攻必多伤亡。", o:[
-        ["围而不攻，等他粮尽","CZ"],
-        ["亲自带队夜袭","YL"],
-        ["断其水源粮道，逼他出来","TL"],
-        ["造器械、筑垒推进，一寸一寸压过去","ZR"],
-        ["招降其胁从，许以生路","EY"]
-      ]},
-      {q:"军中缺粮，朝廷的粮还在路上，士卒开始怨。", o:[
-        ["杀马、开私囊，先让弟兄们吃饱","EY"],
-        ["就近就食、以战养战，去夺敌人的粮仓","TL"],
-        ["严密封锁消息，按定量分食，军法压住","ZR"],
-        ["退回后方就粮，放弃前沿","CZ"],
-        ["亲自去催粮，把押粮官押来问罪","YL"]
-      ]},
-      {q:"你打了大胜仗，首级、缴获、报功的名册在你手里。", o:[
-        ["如实报，一个不冒，也不让部下吃亏","ZR"],
-        ["多报一些，替弟兄们换赏","EY"],
-        ["把首功让给友军，换下一次的配合","TL"],
-        ["只报实情，附上伤亡与耗费的细账","CZ"],
-        ["亲自押俘虏献俘，让皇帝记住你的名字","YL"]
-      ]},
-      {q:"文官巡抚处处掣肘，甚至扣你的军饷。", o:[
-        ["当面顶回去，军务不容干预","YL"],
-        ["把账目与调令整理成册，逐条驳回去","ZR"],
-        ["让，但把该守的地方守住","CZ"],
-        ["先送礼、后讲理，把粮要到手","TL"],
-        ["饷银一时不到，先拿自己的俸禄垫给士卒","EY"]
-      ]},
-      {q:"你奉命守一座孤城，援军不知何时到。", o:[
-        ["修城、挖壕、备滚木礌石，先算能守几个月","ZR"],
-        ["死守，城在人在","YL"],
-        ["迁民入城、清野，让敌人无所得","TL"],
-        ["与士卒同食同宿，把话跟大家说透","EY"],
-        ["留一条退路，随时准备突围","CZ"]
-      ]},
-      {q:"敌军遣使请降，愿献城门，但你怀疑有诈。", o:[
-        ["带少数亲兵入城受降，赌他不会翻脸","YL"],
-        ["受降，但暗中布防，约定期限与信号","TL"],
-        ["先接管城门、清点军械、编散降卒","ZR"],
-        ["降卒也是人，给粮放归，许其还乡","EY"],
-        ["不受降，围而不攻，等他自己乱","CZ"]
-      ]},
-      {q:"军中疫病流行，士卒成批倒下，战事又急。", o:[
-        ["亲自巡视病营，与医官同住","EY"],
-        ["移营、隔营、焚尸、净水，先把疫病压住","ZR"],
-        ["敌军也疫，趁其虚弱急攻","TL"],
-        ["上报朝廷，请求罢兵休整","CZ"],
-        ["带病卒先撤，自己留下断后","YL"]
-      ]},
-      {q:"后世会怎么记你，你更在意哪一种？", o:[
-        ["一位能将，练出一支百年可用的军","ZR"],
-        ["一员猛将，阵前斩将夺旗","YL"],
-        ["一位帅才，谈笑间定边患","TL"],
-        ["一位恩主，部下愿为之死","EY"],
-        ["一位老成之将，边关二十年无事","CZ"]
-      ]},
-      {q:"如果结局由你落笔，你希望是哪一种？", o:[
-        ["城头血战，旗始终没倒；敌退之后你活着走下城墙，士卒一路喊你的名字","YL"],
-        ["战罢献上舆图与兵书，颁行九边，后来边将人手一册","TL"],
-        ["解甲之日，旧部千里相送；多年后老兵喝酒，仍拿你的名字当口令","EY"],
-        ["镇边十年，军容整肃；去任之日军中立碑，老兵年年添土","ZR"],
-        ["功成之后交出兵权，归老林下，门前种两行榆树","CZ"]
-      ]}
-    ],
-    chars: [
-      {n:"徐达", p:[5,9,9,7,9], d:"开国第一将，稳扎稳打，克城不妄杀。", b:"濠州人，明开国第一功臣。洪武元年北伐，克大都，元帝北遁；此后连年出塞，封魏国公。用兵持重，所过不扰，卒追封中山王。"},
-      {n:"常遇春", p:[10,5,4,6,3], d:"常十万，冲锋陷阵，先登破敌，从不知退。", b:"怀远人。从朱元璋起兵，自言能将十万众、横行天下，军中号「常十万」。北伐回师途中暴卒于柳河川，年四十。"},
-      {n:"蓝玉", p:[9,7,5,4,4], d:"捕鱼儿海一战扫平北元残部，功高而骄。", b:"定远人，常遇春妻弟。洪武二十一年率军深入捕鱼儿海，大破北元残部，封凉国公。恃功骄横，洪武二十六年以谋反罪被诛，牵连甚广。"},
-      {n:"李文忠", p:[8,7,5,5,4], d:"骁勇善谋，十九岁领兵，屡救驾于危难。", b:"朱元璋外甥，十九岁领兵。转战江南、北伐上都，封曹国公。好学问，通兵法，治军严整，洪武十七年病卒。"},
-      {n:"沐英", p:[6,6,9,8,7], d:"镇云南十余年，屯田、修城、抚民，边陲得以安定。", b:"定远人，朱元璋义子。与傅友德、蓝玉平定云南后留镇，屯田、修水利、兴学校，沐氏世镇云南二百余年。"},
-      {n:"傅友德", p:[8,7,7,5,6], d:"转战南北，七战七捷，用兵如刀。", b:"砀山人。从洪武北伐，甘肃一役七战七捷；后平蜀、平云南，封颍国公。洪武二十七年坐事赐死。"},
-      {n:"戚继光", p:[6,10,10,9,7], d:"练出戚家军，鸳鸯阵破倭，一部《纪效新书》传世。", b:"登州人。嘉靖间募义乌兵，创鸳鸯阵，台州九战九捷，倭患遂平；隆庆、万历间镇蓟州，修空心敌台。著《纪效新书》《练兵实纪》。"},
-      {n:"俞大猷", p:[5,9,9,8,7], d:"车战、水师、步阵皆通，与戚继光并称俞龙戚虎。", b:"晋江人。与戚继光并称「俞龙戚虎」，精车战、水师，平倭于浙闽粤，又平吴平海寇。一生百战，家无余财。"},
-      {n:"麻贵", p:[8,5,7,6,6], d:"万历三大征皆有其名，援朝有功，边镇宿将。", b:"大同人，回族。万历三大征皆与其役，援朝之役任提督，与刘綎等分道进兵，攻蔚山、战稷山。边镇宿将，官至右都督。"},
-      {n:"刘綎", p:[10,4,4,5,3], d:"晚明第一猛将，大刀陷阵，萨尔浒战死。", b:"南昌人，将门出身。擅用大刀，军中号「刘大刀」，平播州、援朝鲜皆有功。萨尔浒之役任东路主将，孤军深入，力战而死。"},
-      {n:"李成梁", p:[8,7,6,9,3], d:"辽东铁骑，家丁如虎，边功赫赫也养寇自重。", b:"铁岭人。镇辽东三十余年，家丁精锐，屡破土蛮、朵颜诸部，封宁远伯。也因养寇自重、冒功掩败而受讥议。"},
-      {n:"李如松", p:[9,6,5,6,4], d:"平壤大捷，率家丁冲城，一战定朝鲜之局。", b:"李成梁长子。万历二十一年援朝，平壤一战以火炮、家丁破城，连复三都；后与土蛮战于辽东，阵亡。"},
-      {n:"袁崇焕", p:[5,9,6,7,8], d:"筑关宁锦防线，红夷大炮守城，宁远大捷。", b:"东莞人。天启间筑宁远城，宁远大捷以红夷大炮却敌，宁锦再捷。崇祯二年己巳之变后下狱，次年凌迟处死。"},
-      {n:"满桂", p:[10,4,5,7,3], d:"宣府悍将，宁锦血战，城下不退。", b:"宣府人，蒙古族。宁远、宁锦两战皆在城下死战，与士卒同袍。己巳之变率兵入援，战死永定门外。"},
-      {n:"赵率教", p:[8,5,6,6,6], d:"辽东老将，救锦州战死，行军最速。", b:"靖虏卫人，辽东老将。行军最速，屡守要塞；己巳之变驰援遵化，力战而死。"},
-      {n:"祖大寿", p:[5,6,6,8,7], d:"守大凌河、守锦州，降而复叛，活着比死更难。", b:"宁远人，辽东世将。守大凌河、锦州，两次粮尽降清；降后为清廷招抚关外旧部，卒于北京。"},
-      {n:"卢象升", p:[9,6,8,9,6], d:"天雄军，短衣麻衣与士卒同苦，巨鹿力战而死。", b:"宜兴人。练天雄军，短衣麻衣与士卒同苦，剿流寇屡捷。崇祯十一年巨鹿蒿水桥之战，兵尽矢穷，力战而死。"},
-      {n:"孙传庭", p:[6,8,9,7,7], d:"秦军，督师潼关，粮尽而战，兵败身死。", b:"振武卫人。练秦军，崇祯九年黑水峪擒高迎祥；后督师陕西，崇祯十六年出关战李自成，兵败潼关，死于阵中。"},
-      {n:"秦良玉", p:[7,6,9,9,7], d:"白杆兵，万里赴援，明史唯一列入将传的女将军。", b:"忠州人，土司马千乘之妻。统白杆兵，浑河血战、勤王京师皆有功；《明史》将传中唯一立传的女将。"},
-      {n:"毛文龙", p:[8,7,4,6,3], d:"东江镇孤悬海外，牵制后金，也跋扈难制。", b:"杭州人。天启间开东江镇于皮岛，招抚辽民、袭扰后金，牵制其后方；然跋扈难制，崇祯二年被袁崇焕斩于双岛。"},
-      {n:"郑成功", p:[6,9,8,7,6], d:"水师围南京，收复台湾，海岛立国。", b:"南安人，郑芝龙之子，隆武赐姓朱。永历间率水师围南京失利，退守金厦；永历十五年渡海逐荷兰，收复台湾。"},
-      {n:"陈璘", p:[7,8,6,7,5], d:"水师名将，露梁海战断敌归路。", b:"翁源人。万历间任水师提督，万历二十六年露梁海战与朝鲜李舜臣合击，断日军归路，几获全胜。"},
-      {n:"邓子龙", p:[10,3,5,7,3], d:"老将出征，露梁海战以死断后。", b:"丰城人，老将。万历二十六年露梁海战，率战舰冲入敌阵，力战而死。"},
-      {n:"杜松", p:[9,4,4,5,3], d:"萨尔浒先锋，冒雪渡河，力战而亡。", b:"榆林卫人，万历间边将，屡立战功。萨尔浒之役任西路主将，冒雪渡浑河，遇伏力战而死。"},
-      {n:"孙承宗", p:[5,9,7,7,9], d:"帝师经略，修关宁防线，用人不疑。", b:"高阳人，天启帝师。督师辽东四年，修关宁锦防线，用袁崇焕、满桂，边关赖以稍安。崇祯十一年清军破高阳，自缢而死。"},
-      {n:"熊廷弼", p:[4,9,7,5,8], d:"三方布置守辽东，刚而得罪，传首九边。", b:"江夏人。两度经略辽东，主张三方布置、以守为战，与巡抚王化贞相争。广宁失陷后下狱，天启五年传首九边。"},
-      {n:"周遇吉", p:[9,4,6,8,4], d:"宁武关孤军死守，城破巷战而亡。", b:"锦州卫人，任山西总兵。崇祯十七年守宁武关，以数千人拒李自成大军，城破后巷战而死。"},
-      {n:"李定国", p:[8,8,6,9,5], d:"两蹶名王，南明最后的悍将。", b:"延安人。大西军余部，联南明抗清，桂林、衡州两蹶名王，天下震动。后败于新会，退入滇缅边境，病死勐腊。"},
-      {n:"阎应元", p:[6,7,8,9,8], d:"江阴典史，率百姓守城八十一日。", b:"顺天通州人，江阴典史。弘光元年率全城百姓守城八十一日，城破后不屈而死。"},
-      {n:"杨洪", p:[7,5,8,6,7], d:"宣府总兵，边关宿将，守御老成。", b:"六合人。正统间任宣府总兵，镇边多年；土木之变后坚守宣府，封昌平侯。"}
-    ]
-  }
+const questions = [
+{q:"朝堂出现明显弊政，群臣沉默观望，你的第一反应？",o:["A. 立刻上疏直言，不计代价也要阻止","B. 暗中布局，设计制度慢慢修正弊病","C. 委婉劝谏，找合适时机提醒，不硬碰","D. 知道风气难改，不愿卷入纷争，守好自己本心","E. 走访取证，拿出一套兼顾利弊的可行方案"]},
+{q:"国家遭遇大变、外敌入侵或重大事变，你会？",o:["A. 当众力主抵抗，反对妥协逃跑","B. 统筹钱粮、人事、防务，系统性收拾残局","C. 多方会商，稳妥行事，避免激变","D. 乱世之中，不贪恋权位，保全气节，寄情文史","E. 亲自谋划调度，必要时领兵上阵、镇守一方"]},
+{q:"你做官最核心的追求是？",o:["A. 守气节、秉公心，不欺君、不害民","B. 除旧革新，办成一件利国长远的大政","C. 调和各方矛盾，稳住朝局，护佑良善","D. 明道治学，文章学问重于官位荣禄","E. 保境安民、明断曲直，危难之时可以托国"]},
+{q:"同僚拉你结党站队，卷入派系倾轧？",o:["A. 不结党，是非分明，该弹劾就弹劾","B. 联合志同道合之人，借力完成抱负","C. 尽量中立，和而不同，两边不深交","D. 厌恶党争，有机会就辞官远离漩涡","E. 只论事理对错，不因派系远近取舍"]},
+{q:"公务之外闲暇，你更偏向？",o:["A. 简朴自持，闭门读书自省，少应酬","B. 考察地方民情，研究政策利弊","C. 读书交友，待人宽厚，维持体面分寸","D. 游山、写诗、讲学，享受精神自在","E. 研读兵法刑名，探访民间实情"]},
+{q:"你的主张引来皇帝、权贵猜忌打压？",o:["A. 坦然承受灾祸，求心安，不惧祸","B. 隐忍等待，保全实力，等待再起时机","C. 收敛锋芒，迂回进言，徐徐图之","D. 气节不改，弃官还乡，著书终老","E. 冷静自保，搜集证据，等待机会澄清"]},
+{q:"一桩大案牵扯豪门勋贵，你接手案卷？",o:["A. 不畏权贵，依法据实判罚","B. 周密取证，抓住时机一举根治积弊","C. 权衡轻重，稳妥处置，不掀起大乱","D. 自知阻力巨大，推辞避开这个泥潭","E. 亲自下乡查访，兼顾法理人情，审慎定案"]},
+{q:"皇帝想推行一项劳民伤财的工程，你预判后患很大？",o:["A. 连续上疏死谏，不惜触怒龙颜","B. 呈上替代方案，引导君王改主意","C. 温和提醒，点到为止，不强争","D. 劝谏无效便沉默，只守自己分内事","E. 邀约数名贤臣一同联名上书，增加分量"]},
+{q:"手握举荐选拔人才的权力，优先选？",o:["A. 品行刚直清廉，哪怕不善圆滑","B. 实干强、能担事，适合推行新政","C. 稳重顾大局，善于协调人际关系","D. 学问出众、志趣相投，可以论道","E. 临危有决断，文武可用，危难可靠"]},
+{q:"遇到下属官吏贪腐，但对方盘根错节？",o:["A. 坚决弹劾，除恶务尽","B. 梳理制度漏洞，从根源堵住贪腐空间","C. 循序渐进，慢慢整顿，避免动荡","D. 不愿深陷斗争，独善其身","E. 暗中核查，掌握证据，择机处置"]},
+{q:"君主性格多疑，喜怒无常，你上奏的分寸是？",o:["A. 理直气壮，该说的话一句不减","B. 说话讲究策略，以大局为先，藏锋芒","C. 言辞委婉，多顺着君主情绪引导","D. 不愿伺候，萌生归乡之意","E. 分清轻重，军国大事必言，小事不多嘴"]},
+{q:"地方发生灾荒，国库紧张，救灾资源不足？",o:["A. 上书请减免赋税，为民力争","B. 规划长效救灾、仓储制度，防以后再灾","C. 多方筹措，安抚流民，优先稳住秩序","D. 尽力做好自己辖区分内救济，不多揽事","E. 一边救灾一边弹压动乱，防止民变"]},
+{q:"你有机会入内阁/进入权力核心，但是要妥协一部分原则？",o:["A. 绝不妥协底线，宁可不入","B. 接受必要妥协，换取机会推行大事","C. 谨慎权衡，只做力所能及的调和","D. 根本不想进中枢，压力太大","E. 若能安定社稷，则可以适度周旋"]},
+{q:"后世评价，你更愿意留下哪一种名声？",o:["A. 一代直臣，气节千古","B. 治世能臣，改革兴邦","C. 长者贤臣，稳住社稷","D. 文人高士，风流留文","E. 文武双全，救时安民"]},
+{q:"如果可以选择人生结局，你更接受？",o:["A. 直言获罪，身虽死而名节长存","B. 功业已成，身后毁誉相伴","C. 平稳终老，保全家族与贤才","D. 早早抽身，在山水书卷中度完余生","E. 戎马守土，为国捍御边疆"]}
+];
+const charLib = [
+{name:"方孝孺",tag:"A",desc:"坚守道义纲常，宁死不屈，气节万古。",ref:"王恕、杨涟"},
+{name:"刘基（刘伯温）",tag:"E,B",desc:"谋略过人，能谋天下，明断利弊。",ref:"杨荣"},
+{name:"宋濂",tag:"D,C",desc:"一代文宗，忠厚儒臣，以文教立身。",ref:"杨慎"},
+{name:"李善长",tag:"B,C",desc:"开国辅政，制度规划，搭建王朝根基。",ref:"夏原吉"},
+{name:"齐泰",tag:"A,E",desc:"建文忠臣，力主削藩，为国尽忠。",ref:"卢象升"},
+{name:"夏原吉",tag:"B,C",desc:"大明理财名臣，忍辱负重，支撑国家财政。",ref:"徐阶"},
+{name:"杨士奇",tag:"C,B",desc:"仁宣之治的基石，内阁老成之人，委婉护贤。",ref:"杨溥、李贤"},
+{name:"杨荣",tag:"E,C",desc:"机敏善断，随征北疆，善于临机处置。",ref:"刘基"},
+{name:"杨溥",tag:"C,D",desc:"沉静持重，牢狱不改其志，忠厚长者。",ref:"杨士奇、李东阳"},
+{name:"解缙",tag:"A,D",desc:"才华盖世，性情刚直，不善藏锋，文名赫赫。",ref:"方孝孺"},
+{name:"于谦",tag:"A,E",desc:"救时名臣，土木之变，挺身守住京师。",ref:"卢象升"},
+{name:"王翱",tag:"A,C",desc:"刚正清廉，铨选公正，稳重自持的吏部重臣。",ref:"王恕"},
+{name:"李贤",tag:"B,C",desc:"历经夺门风波，沉稳理政，匡正朝局弊病。",ref:"夏原吉、杨士奇"},
+{name:"王恕",tag:"A",desc:"成化第一直臣，屡屡上疏，弹劾权贵。",ref:"海瑞、杨涟"},
+{name:"丘濬",tag:"B,D",desc:"学问深厚，重视经世，著书立说、谋划国策。",ref:"张居正"},
+{name:"刘大夏",tag:"A,E",desc:"清廉敢言，爱惜民力，能治地方军务。",ref:"于谦"},
+{name:"王阳明（王守仁）",tag:"E,D",desc:"知行合一，讲学、平叛、治地方，通才。",ref:"孙承宗"},
+{name:"李东阳",tag:"C,D",desc:"刘瑾乱政之时，隐忍周旋，夹缝保全善类。",ref:"杨溥"},
+{name:"唐寅（唐伯虎）",tag:"D",desc:"天资高绝，看透官场，放浪自守，不恋仕途。",ref:"宋濂、杨慎"},
+{name:"海瑞",tag:"A",desc:"刚峰直臣，清廉至极，敢直言批评君王，为民发声。",ref:"王恕、杨涟"},
+{name:"徐阶",tag:"B,C",desc:"隐忍多年，除掉严嵩，保全朝局，善于谋身谋国。",ref:"夏原吉、李贤"},
+{name:"戚继光",tag:"E",desc:"治军名将，扫平倭患，保东南海疆安宁。",ref:"杨荣"},
+{name:"杨慎",tag:"D,A",desc:"状元才子，大礼议获罪流放，诗文传世。",ref:"唐寅、宋濂"},
+{name:"张居正",tag:"B",desc:"改革舵手，一条鞭法、考成法，力挽疲弊王朝。",ref:"丘濬"},
+{name:"申时行",tag:"C",desc:"首辅和事人，调和君臣矛盾，求安稳息纷争。",ref:"杨士奇、李贤"},
+{name:"袁可立",tag:"A,E",desc:"刚直而不鲁莽，海防经略，文武兼资。",ref:"于谦"},
+{name:"杨涟",tag:"A",desc:"东林忠烈，弹劾魏忠贤，殉道而死。",ref:"海瑞、方孝孺"},
+{name:"孙承宗",tag:"E,D",desc:"帝师、经略辽东，知兵好文，忠义老成。",ref:"王阳明"},
+{name:"卢象升",tag:"A,E",desc:"明末悍臣，文武兼备，力战殉国。",ref:"于谦、齐泰"},
+{name:"史可法",tag:"A,C",desc:"南明孤臣，坚守扬州，以身殉社稷。",ref:"王翱"}
+];
+const dimNames = ["刚直守正","改革务实","调和持稳","疏淡向学","智勇经略"];
+const dimKey = ["A","B","C","D","E"];
+const dimDescLib = {
+A:["重道义、敢直言，不愿妥协底线，容易成为直臣、谏臣；风险是容易遭排挤。","有原则，但懂得审时度势，不会一味硬刚。","优先保全自身，很少公开强争。"],
+B:["希望改变积弊，擅长谋划制度、落地大政，属于能臣、改革者。","愿意优化局部，但不倾向大刀阔斧的革新。","偏向守旧，不喜欢动荡变革。"],
+C:["擅长周旋各方、保护同僚、稳住朝局，是朝堂“缓冲者”。","懂得人情分寸，但不会刻意做和事佬。","厌恶折中，不愿意平衡各方矛盾。"],
+D:["精神重心在学问、诗文、心性，仕途只是人生的一段经历，容易向往归隐。","爱好读书，但是依然愿意承担政务责任。","目标集中在功业权位，文辞山水只是闲暇点缀。"],
+E:["临事有决断，能理政、能御敌，文武兼备，适合边防、平乱、大案。","遇事冷静，具备一定应急判断能力。","不喜欢复杂危机、军务、高风险任务。"]
 };
 
-/* ==========================================================================
-   状态与视图
-   ========================================================================== */
-const state = { chapter:null, answers:{} };
-const $ = (sel) => document.querySelector(sel);
-
-function showView(name){
-  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === name));
-  window.scrollTo({top:0, behavior:"smooth"});
+function renderQuiz(){
+  const wrap = document.getElementById("quiz");
+  questions.forEach((item,idx)=>{
+    const div = document.createElement("div");div.className="question";
+    let html = `<div class="q-title">${idx+1}. ${item.q}</div>`;
+    item.o.forEach((opt,oi)=>{
+      html += `<label class="opt"><input type="radio" name="q${idx}" value="${dimKey[oi]}" required> ${opt}</label>`;
+    });
+    div.innerHTML = html; wrap.appendChild(div);
+  })
 }
 
-/* ==========================================================================
-   答题
-   ========================================================================== */
-function startChapter(id){
-  const ch = CHAPTERS[id];
-  if(!ch) return;
-  state.chapter = id;
-  state.answers = {};
-  document.body.dataset.chapter = id;
-  document.title = "重生之明朝官场 · " + ch.name;
-
-  $("#quiz-title").textContent = ch.name;
-  $("#quiz-sub").textContent = ch.sub + " · 答完即可见分晓";
-  const list = $("#quiz-list");
-  list.innerHTML = ch.questions.map((item, idx) => {
-    const opts = item.o.map(([text, dim]) =>
-      `<label class="opt"><input type="radio" name="q${idx}" value="${dim}"><span>${text}</span></label>`
-    ).join("");
-    return `<div class="question" id="qcard${idx}"><div class="q-title"><b>${String(idx+1).padStart(2,"0")}</b>${item.q}</div>${opts}</div>`;
-  }).join("");
-
-  $("#progress-text").textContent = "已答 0 / " + ch.questions.length;
-  $("#progress-fill").style.width = "0%";
-  showView("quiz");
-}
-
-function updateProgress(){
-  const ch = CHAPTERS[state.chapter];
-  const total = ch.questions.length;
-  let done = 0;
-  for(let i=0;i<total;i++){
-    if(document.querySelector(`input[name="q${i}"]:checked`)) done++;
-  }
-  $("#progress-text").textContent = `已答 ${done} / ${total}`;
-  $("#progress-fill").style.width = (done/total*100).toFixed(1) + "%";
-}
-
-/* ==========================================================================
-   计分
-   每题 5 个选项分别对应 5 个维度（顺序逐题变化），选中即给该维度 +1。
-   百分比 = 得分 / 题数，随机作答约为 20%，便于分档。
-   ========================================================================== */
-function scoreAnswers(ch, answers){
-  const score = {};
-  ch.dims.forEach(d => score[d.key] = 0);
-  Object.values(answers).forEach(k => { if(k in score) score[k]++; });
-  const total = ch.questions.length;
-  const pct = {};
-  ch.dims.forEach(d => pct[d.key] = Math.round(score[d.key] / total * 100));
-  return {score, pct, total};
-}
-
-function tierOf(v){
-  if(v >= 40) return "hi";
-  if(v >= 20) return "mid";
-  return "lo";
-}
-
-/* ==========================================================================
-   人物匹配：五维形状的余弦相似度
-   ========================================================================== */
-function similarity(userVec, charVec){
-  let dot=0, nu=0, nc=0;
-  for(let i=0;i<userVec.length;i++){
-    dot += userVec[i] * charVec[i];
-    nu  += userVec[i] * userVec[i];
-    nc  += charVec[i] * charVec[i];
-  }
-  if(!nu || !nc) return 0;
-  return dot / (Math.sqrt(nu) * Math.sqrt(nc));
-}
-
-function matchChars(ch, pct){
-  const u = ch.dims.map(d => pct[d.key]);
-  return ch.chars
-    .map(c => ({...c, sim: similarity(u, c.p)}))
-    .sort((a,b) => b.sim - a.sim);
-}
-
-/* ==========================================================================
-   雷达图：内置 SVG 手绘，无外部依赖；配色随篇章
-   ========================================================================== */
-function radarSVG(ch, pct){
-  const n = ch.dims.length, cx = 160, cy = 142, r = 98;
-  const color = ch.id === "military" ? "#465a62" : "#7b4f30";
-  const tint  = ch.id === "military" ? "70,90,98" : "123,79,48";
-  const gid = "radar-" + ch.id;
-  const point = (i, v) => {
-    const a = -Math.PI/2 + i * 2 * Math.PI / n;
-    return [(cx + r * v/100 * Math.cos(a)).toFixed(1), (cy + r * v/100 * Math.sin(a)).toFixed(1)];
+// 内置 SVG 雷达图：Mermaid CDN 不可达或 radar-beta 渲染失败时的降级方案，
+// 保证离线 / 弱网环境下结果页依然完整可用。
+function fallbackRadar(pct){
+  const cx=160, cy=160, r=100, n=5;
+  const point=(i,v)=>{
+    const a=-Math.PI/2 + i*2*Math.PI/n;
+    return [(cx+r*v/100*Math.cos(a)).toFixed(1),(cy+r*v/100*Math.sin(a)).toFixed(1)];
   };
-  let s = `<svg viewBox="0 0 320 274" width="100%" style="display:block;margin:0 auto;max-width:320px" role="img" aria-label="${ch.name}五维特质雷达图">`;
-  s += `<defs><radialGradient id="${gid}" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="rgba(${tint},0.06)"/>
-    <stop offset="100%" stop-color="rgba(${tint},0.26)"/>
-  </radialGradient></defs>`;
+  let s=`<svg viewBox="0 0 320 320" width="100%" style="display:block;margin:0 auto;max-width:300px" role="img" aria-label="五维特质雷达图">`;
   for(let g=1;g<=4;g++){
-    const pts = Array.from({length:n}, (_,i)=>point(i, g*25).join(",")).join(" ");
-    s += `<polygon points="${pts}" fill="${g===4 ? "#fdfbf6" : "none"}" stroke="${g===4 ? "#e2d5c2" : "#eee4d6"}" stroke-width="${g===4 ? 1 : 0.8}"/>`;
+    const pts=Array.from({length:n},(_,i)=>point(i,g*25).join(",")).join(" ");
+    s+=`<polygon points="${pts}" fill="${g===4?'#faf6ef':'none'}" stroke="#e8ddcd" stroke-width="1"/>`;
   }
-  ch.dims.forEach((d,i)=>{
-    const [x,y] = point(i,100);
-    s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#eee4d6" stroke-width="0.8"/>`;
+  dimNames.forEach((name,i)=>{
+    const [x,y]=point(i,100);
+    s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e8ddcd" stroke-width="1"/>`;
+    const [lx,ly]=point(i,126);
+    s+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#6b5540">${name}</text>`;
   });
-  const dataPts = ch.dims.map((d,i)=>point(i, pct[d.key]).join(",")).join(" ");
-  s += `<polygon points="${dataPts}" fill="url(#${gid})" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`;
-  ch.dims.forEach((d,i)=>{
-    const [x,y] = point(i, pct[d.key]);
-    s += `<circle cx="${x}" cy="${y}" r="3" fill="#fff" stroke="${color}" stroke-width="2"/>`;
-  });
-  ch.dims.forEach((d,i)=>{
-    const [lx,ly] = point(i,126);
-    s += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="12.5" fill="#6b5540" font-family="Noto Serif SC, Songti SC, serif">${d.name}</text>`;
-  });
-  s += `</svg>`;
+  const dataPts=dimKey.map((k,i)=>point(i,pct[k]).join(",")).join(" ");
+  s+=`<polygon points="${dataPts}" fill="rgba(123,79,48,0.22)" stroke="#7b4f30" stroke-width="2" stroke-linejoin="round"/>`;
+  dimKey.forEach((k,i)=>{const [x,y]=point(i,pct[k]);s+=`<circle cx="${x}" cy="${y}" r="3" fill="#7b4f30"/>`;});
+  s+=`</svg>`;
   return s;
 }
 
-/* ==========================================================================
-   提交 / 结果
-   ========================================================================== */
-$("#submit").onclick = () => {
-  const ch = CHAPTERS[state.chapter];
-  const total = ch.questions.length;
-  const answers = {};
-  let firstMissing = -1;
-
-  document.querySelectorAll(".question.miss").forEach(q => q.classList.remove("miss"));
-  for(let i=0;i<total;i++){
+document.getElementById("submit").onclick = async ()=>{
+  const ans = {};
+  for(let i=0;i<15;i++){
     const sel = document.querySelector(`input[name="q${i}"]:checked`);
-    if(!sel){
-      if(firstMissing < 0) firstMissing = i;
-      document.getElementById("qcard"+i)?.classList.add("miss");
-    }else{
-      answers[i] = sel.value;
-    }
+    if(!sel){alert(`请完成第${i+1}题`);return;}
+    ans[i]=sel.value;
   }
-  if(firstMissing >= 0){
-    const card = document.getElementById("qcard"+firstMissing);
-    card?.scrollIntoView({behavior:"smooth", block:"center"});
-    alert(`请先完成第 ${firstMissing+1} 题`);
-    return;
-  }
-
-  const {pct} = scoreAnswers(ch, answers);
+  let score={A:0,B:0,C:0,D:0,E:0};
+  Object.values(ans).forEach(k=>score[k]++);
+  const pct = {
+    A:Math.round(score.A/15*100),
+    B:Math.round(score.B/15*100),
+    C:Math.round(score.C/15*100),
+    D:Math.round(score.D/15*100),
+    E:Math.round(score.E/15*100)
+  };
 
   // 1) 雷达图
-  $("#radar").innerHTML = radarSVG(ch, pct);
+  const radarEl = document.getElementById("radar");
+  const radarCode = `---
+config:
+  theme: base
+  themeVariables:
+    cScale0: "#7b4f30"
+    radar:
+      axisColor: "#e8ddcd"
+      axisStrokeWidth: 1
+      axisLabelFontSize: 16
+      graticuleColor: "#e8ddcd"
+      graticuleOpacity: 0.8
+      curveStrokeWidth: 2
+      curveOpacity: 0.22
+  radar:
+    width: 300
+    height: 300
+    marginTop: 80
+    marginBottom: 80
+    marginLeft: 80
+    marginRight: 80
+---
+radar-beta
+  axis A["刚直守正"], B["改革务实"], C["调和持稳"], D["疏淡向学"], E["智勇经略"]
+  curve me["你的特质"]{${pct.A}, ${pct.B}, ${pct.C}, ${pct.D}, ${pct.E}}
+  max 100
+  min 0
+  graticule polygon
+  ticks 4
+  showLegend false`;
+  let rendered = false;
+  if(typeof mermaid !== "undefined" && typeof mermaid.render === "function"){
+    try{
+      const out = await mermaid.render("ming-radar-"+(++radarSeq), radarCode);
+      radarEl.innerHTML = out.svg;
+      rendered = true;
+    }catch(err){ console.warn("Mermaid radar render failed:", err); }
+  }
+  if(!rendered){
+    radarEl.innerHTML = fallbackRadar(pct) +
+      '<p class="note">（Mermaid 组件未加载或渲染失败，已切换为内置图形，解读与人物匹配不受影响）</p>';
+  }
 
-  // 2) 五维得分与分档解读
-  let dimHtml = "<h3>五维特质得分</h3>";
-  ch.dims.forEach(d => {
-    const v = pct[d.key];
+  // 2) 左栏：五维得分进度条 + 分档解读
+  let dimHtml = "<h3>📊 五维特质得分</h3>";
+  [["A",pct.A],["B",pct.B],["C",pct.C],["D",pct.D],["E",pct.E]].forEach(([k,v])=>{
+    let tier = 1;
+    if(v>=60) tier=0; else if(v>=30) tier=1; else tier=2;
     dimHtml += `<div class="dim-row">
-      <div class="dim-head"><span>${d.name}</span><b>${v}%</b></div>
+      <div class="dim-head"><span>${dimNames[dimKey.indexOf(k)]}</span><b>${v}%</b></div>
       <div class="dim-bar"><i style="width:${v}%"></i></div>
-      <div class="dim-desc">${d[tierOf(v)]}</div>
+      <div class="dim-desc">${dimDescLib[k][tier]}</div>
     </div>`;
   });
-  $("#dim-info").innerHTML = dimHtml;
+  document.getElementById("dim-info").innerHTML = dimHtml;
 
   // 3) 人物匹配
-  const ranked = matchChars(ch, pct);
-  const top = ranked[0];
-  const near = ranked.slice(1,3);
-  const baike = n => "https://baike.baidu.com/item/" + encodeURIComponent(n);
-  const link = n => `<a class="baike" href="${baike(n)}" target="_blank" rel="noopener noreferrer">百度百科</a>`;
-
-  $("#match-info").innerHTML = `
-    <p class="match-cap">《明史》里最像你的人</p>
-    <div class="match-name-row">
-      <p class="match-name">${top.n}</p>
-      <span class="match-sim">相似度 ${Math.round(top.sim*100)}%</span>
-    </div>
-    <p class="match-desc">${top.b}</p>
-    ${link(top.n)}
-    <div class="near-wrap">
-      <p class="near-cap">气质相近</p>
-      <ul class="near-list">
-        ${near.map(c => `
-        <li class="near-item">
-          <div class="near-head"><b>${c.n}</b></div>
-          <p class="near-bio">${c.b}</p>
-          ${link(c.n)}
-        </li>`).join("")}
-      </ul>
-    </div>
-  `;
-
-  $("#result-title").textContent = ch.resultTitle;
-  $("#result-sub").textContent = ch.resultSub;
-  showView("result");
-};
-
-/* ==========================================================================
-   导航
-   ========================================================================== */
-document.querySelectorAll("[data-enter]").forEach(btn => {
-  btn.addEventListener("click", () => startChapter(btn.dataset.enter));
-});
-document.querySelectorAll("[data-back]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.body.dataset.chapter = "";
-    document.title = "重生之明朝官场 · 文官篇 / 武将篇";
-    showView("entry");
-  });
-});
-document.addEventListener("change", (e) => {
-  if(e.target.matches('input[type="radio"]')){
-    e.target.closest(".question")?.classList.remove("miss");
-    updateProgress();
+  const arr = [
+    {k:"A",v:score.A},{k:"B",v:score.B},{k:"C",v:score.C},
+    {k:"D",v:score.D},{k:"E",v:score.E}
+  ].sort((a,b)=>b.v-a.v);
+  const top1 = arr[0], top2 = arr[1];
+  const diff = top1.v - top2.v;
+  let targetChar = null;
+  if(diff <= 2){
+    // 双主维：两种顺序都尝试，避免因人物库标签书写顺序不同而漏配
+    const pair1 = `${top1.k},${top2.k}`;
+    const pair2 = `${top2.k},${top1.k}`;
+    targetChar = charLib.find(c=>c.tag===pair1)
+              || charLib.find(c=>c.tag===pair2)
+              || charLib.find(c=>c.tag===top1.k);
+  }else{
+    targetChar = charLib.find(c=>c.tag===top1.k);
   }
-});
-$("#again").onclick = () => startChapter(state.chapter);
-$("#switch").onclick = () => {
-  document.body.dataset.chapter = "";
-  showView("entry");
+  if(!targetChar) targetChar = charLib.find(c=>c.tag===top1.k) || charLib[0];
+  const matchHtml = `
+    <h3>📜 匹配人物</h3>
+    <p><strong>【主人物：${targetChar.name}】</strong></p>
+    <p>${targetChar.desc}</p>
+    <p>气质相近参考：${targetChar.ref}</p>
+  `;
+  document.getElementById("match-info").innerHTML = matchHtml;
+
+  document.getElementById("result").style.display="block";
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
 };
+// 开始页 → 答题区；结果页「重新作答」→ 清空答案并回到开始页
+document.getElementById("start").onclick = ()=>{
+  document.getElementById("intro").style.display="none";
+  document.getElementById("quiz-page").style.display="block";
+  if(typeof window!=="undefined" && window.scrollTo) window.scrollTo({top:0,behavior:"smooth"});
+};
+document.getElementById("restart").onclick = ()=>{
+  document.querySelectorAll('#quiz input[type="radio"]').forEach(r=>{r.checked=false;});
+  document.getElementById("result").style.display="none";
+  document.getElementById("quiz-page").style.display="none";
+  document.getElementById("intro").style.display="block";
+  if(typeof window!=="undefined" && window.scrollTo) window.scrollTo({top:0,behavior:"smooth"});
+};
+renderQuiz();
 </script>
 </body>
 </html>
