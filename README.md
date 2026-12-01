@@ -46,5 +46,6 @@
 
 - 采用 `mermaid.render()` 手动渲染而非 `startOnLoad`，确保修改答案后再次提交时雷达图会刷新。
 - 人物匹配在前两名分差 ≤ 2 分时按双主维处理，并同时尝试两种标签顺序，避免因人物库标签书写顺序导致漏配。
+- 雷达图轴标签以 `anchor=start/end` 向外延伸，画布四周需预留 80 单位 `margin` 才不会越出 `viewBox`；`axisLabelFontSize` 必须传数值（如 `16`），传 `"16px"` 会被拼成无效的 `16pxpx` 而回退到默认字号。SVG 另设 `overflow:hidden` 作为兜底。
 
 License：CC BY-NC-SA 4.0
