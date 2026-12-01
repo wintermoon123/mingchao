@@ -6,8 +6,6 @@
 <title>重生之明朝官场 · 文官篇 / 武将篇</title>
 <meta name="description" content="明朝官场人格测试：文官篇与武将篇，各十五道处境题，五维星图与人物匹配。" />
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
-<!-- radar-beta 自 Mermaid v11.6.0 起才支持，v10 无法渲染雷达图，故使用 @11 -->
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <style>
 :root{
   --paper:#fbf9f4;
@@ -239,14 +237,6 @@ h1 .thin{display:block;font-size:13px;letter-spacing:.28em;color:var(--faint);fo
 </section>
 
 <script>
-// startOnLoad 必须为 false：雷达图在用户提交后才生成。
-// 用 mermaid.render() 手动渲染，避免 .mermaid 元素被标记 data-processed 后二次提交不刷新；
-// 同时保证 CDN 不可用时页面其余部分仍可运行（自动降级为内置 SVG）。
-if (typeof mermaid !== "undefined") {
-  mermaid.initialize({startOnLoad:false});
-}
-let radarSeq = 0;
-
 /* ==========================================================================
    两篇的配置：维度、题目、人物库
    维度顺序即雷达图轴顺序，人物的 p 数组按同一顺序排列
@@ -656,86 +646,48 @@ function matchChars(ch, pct){
 }
 
 /* ==========================================================================
-   雷达图：Mermaid radar-beta，失败则降级为内置 SVG
+   雷达图：内置 SVG 手绘，无外部依赖；配色随篇章
    ========================================================================== */
-function fallbackRadar(ch, pct, color){
-  const n = ch.dims.length, cx = 170, cy = 168, r = 104;
-  const tint = ch.id === "military" ? "70,90,98" : "123,79,48";
+function radarSVG(ch, pct){
+  const n = ch.dims.length, cx = 160, cy = 142, r = 98;
+  const color = ch.id === "military" ? "#465a62" : "#7b4f30";
+  const tint  = ch.id === "military" ? "70,90,98" : "123,79,48";
+  const gid = "radar-" + ch.id;
   const point = (i, v) => {
     const a = -Math.PI/2 + i * 2 * Math.PI / n;
     return [(cx + r * v/100 * Math.cos(a)).toFixed(1), (cy + r * v/100 * Math.sin(a)).toFixed(1)];
   };
-  let s = `<svg viewBox="0 0 340 336" width="100%" style="display:block;margin:0 auto;max-width:320px" role="img" aria-label="${ch.name}五维特质雷达图">`;
+  let s = `<svg viewBox="0 0 320 274" width="100%" style="display:block;margin:0 auto;max-width:320px" role="img" aria-label="${ch.name}五维特质雷达图">`;
+  s += `<defs><radialGradient id="${gid}" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="rgba(${tint},0.06)"/>
+    <stop offset="100%" stop-color="rgba(${tint},0.26)"/>
+  </radialGradient></defs>`;
   for(let g=1;g<=4;g++){
     const pts = Array.from({length:n}, (_,i)=>point(i, g*25).join(",")).join(" ");
-    s += `<polygon points="${pts}" fill="${g===4?'#faf6ef':'none'}" stroke="#e8ddcd" stroke-width="1"/>`;
+    s += `<polygon points="${pts}" fill="${g===4 ? "#fdfbf6" : "none"}" stroke="${g===4 ? "#e2d5c2" : "#eee4d6"}" stroke-width="${g===4 ? 1 : 0.8}"/>`;
   }
   ch.dims.forEach((d,i)=>{
     const [x,y] = point(i,100);
-    s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e8ddcd" stroke-width="1"/>`;
-    const [lx,ly] = point(i,128);
-    s += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#6b5540">${d.name}</text>`;
+    s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#eee4d6" stroke-width="0.8"/>`;
   });
   const dataPts = ch.dims.map((d,i)=>point(i, pct[d.key]).join(",")).join(" ");
-  s += `<polygon points="${dataPts}" fill="rgba(${tint},0.20)" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`;
+  s += `<polygon points="${dataPts}" fill="url(#${gid})" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`;
   ch.dims.forEach((d,i)=>{
     const [x,y] = point(i, pct[d.key]);
-    s += `<circle cx="${x}" cy="${y}" r="3" fill="${color}"/>`;
+    s += `<circle cx="${x}" cy="${y}" r="3" fill="#fff" stroke="${color}" stroke-width="2"/>`;
+  });
+  ch.dims.forEach((d,i)=>{
+    const [lx,ly] = point(i,126);
+    s += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="12.5" fill="#6b5540" font-family="Noto Serif SC, Songti SC, serif">${d.name}</text>`;
   });
   s += `</svg>`;
   return s;
 }
 
-async function renderRadar(ch, pct){
-  const radarEl = $("#radar");
-  const color = ch.id === "military" ? "#465a62" : "#7b4f30";
-  const axes = ch.dims.map(d => `${d.key}["${d.name}"]`).join(", ");
-  const vals = ch.dims.map(d => pct[d.key]).join(", ");
-  const code = `---
-config:
-  theme: base
-  themeVariables:
-    cScale0: "${color}"
-    radar:
-      axisColor: "#e8ddcd"
-      axisStrokeWidth: 1
-      axisLabelFontSize: 16
-      graticuleColor: "#e8ddcd"
-      graticuleOpacity: 0.8
-      curveStrokeWidth: 2
-      curveOpacity: 0.22
-  radar:
-    width: 300
-    height: 300
-    marginTop: 80
-    marginBottom: 80
-    marginLeft: 80
-    marginRight: 80
----
-radar-beta
-  axis ${axes}
-  curve me["你的特质"]{${vals}}
-  max 100
-  min 0
-  graticule polygon
-  ticks 4
-  showLegend false`;
-
-  if(typeof mermaid !== "undefined" && typeof mermaid.render === "function"){
-    try{
-      const out = await mermaid.render("ming-radar-" + (++radarSeq), code);
-      radarEl.innerHTML = out.svg;
-      return;
-    }catch(err){ console.warn("Mermaid radar render failed:", err); }
-  }
-  radarEl.innerHTML = fallbackRadar(ch, pct, color) +
-    '<p class="note">（Mermaid 组件未加载或渲染失败，已切换为内置图形，解读与人物匹配不受影响）</p>';
-}
-
 /* ==========================================================================
    提交 / 结果
    ========================================================================== */
-$("#submit").onclick = async () => {
+$("#submit").onclick = () => {
   const ch = CHAPTERS[state.chapter];
   const total = ch.questions.length;
   const answers = {};
@@ -761,7 +713,7 @@ $("#submit").onclick = async () => {
   const {pct} = scoreAnswers(ch, answers);
 
   // 1) 雷达图
-  await renderRadar(ch, pct);
+  $("#radar").innerHTML = radarSVG(ch, pct);
 
   // 2) 五维得分与分档解读
   let dimHtml = "<h3>五维特质得分</h3>";
