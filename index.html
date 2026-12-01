@@ -16,9 +16,22 @@ h1{text-align:center;color:#5c3c24}
 .opt:hover{background:#f3ede4}
 #submit{padding:0.8rem 2rem;border:none;border-radius:8px;background:#7b4f30;color:#fff;font-size:1rem;cursor:pointer;margin:1rem auto;display:block}
 #result{margin-top:2rem;display:none}
-.radar-box{background:#fff;padding:1rem;border-radius:10px;margin:1rem 0}
-.desc-block{margin:0.8rem 0}
-.match-card{background:#fff;padding:1.2rem;border-radius:10px;margin:1rem 0}
+.radar-box{background:#fff;padding:1rem;border-radius:10px;border:1px solid #efe7db}
+.match-card{background:#fff;padding:1.2rem;border-radius:10px;margin:1rem 0;border:1px solid #efe7db}
+/* 结果区：左分数 / 右雷达图 */
+.result-top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1rem;align-items:start;margin:1rem 0}
+.score-panel{background:#fff;padding:1rem 1.2rem;border-radius:10px;border:1px solid #efe7db}
+.score-panel h3{margin:0 0 1rem;font-size:1rem;color:#5c3c24}
+.dim-row{margin:0 0 0.9rem}
+.dim-head{display:flex;justify-content:space-between;align-items:baseline;font-size:0.88rem;margin-bottom:0.32rem}
+.dim-head span{color:#4a4038}
+.dim-head b{color:#7b4f30;font-size:0.9rem;font-variant-numeric:tabular-nums}
+.dim-bar{height:6px;background:#f1e9dd;border-radius:3px;overflow:hidden}
+.dim-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#a97c55,#7b4f30)}
+.dim-desc{font-size:0.78rem;color:#9a8a76;margin-top:0.32rem;line-height:1.5}
+.radar-cap{font-size:0.78rem;letter-spacing:0.12em;color:#8a7a68;text-align:center;margin-bottom:0.5rem}
+#radar svg{display:block;margin:0 auto;max-width:100%;height:auto}
+@media(max-width:700px){.result-top{grid-template-columns:1fr}}
 .note{font-size:0.85rem;color:#8a7a68;text-align:center;margin:0.4rem 0 0}
 /* 开始页 */
 #intro{text-align:center;padding:3.2rem 1rem 2.5rem}
@@ -68,10 +81,13 @@ h1{text-align:center;color:#5c3c24}
 
 <div id="result">
   <h2>✦ 你的明代官员画像</h2>
-  <div class="radar-box">
-    <div id="radar"></div>
+  <div class="result-top">
+    <div class="score-panel" id="dim-info"></div>
+    <div class="radar-box">
+      <div class="radar-cap">五维星图</div>
+      <div id="radar"></div>
+    </div>
   </div>
-  <div id="dim-info"></div>
   <div class="match-card" id="match-info"></div>
   <p style="text-align:center;color:#777;margin-top:2rem">大明三百年，朝堂风云起落。这张星图只是一面镜子。</p>
   <button id="restart">重新作答</button>
@@ -160,25 +176,25 @@ function renderQuiz(){
 // 内置 SVG 雷达图：Mermaid CDN 不可达或 radar-beta 渲染失败时的降级方案，
 // 保证离线 / 弱网环境下结果页依然完整可用。
 function fallbackRadar(pct){
-  const cx=200, cy=190, r=115, n=5;
+  const cx=160, cy=160, r=100, n=5;
   const point=(i,v)=>{
     const a=-Math.PI/2 + i*2*Math.PI/n;
     return [(cx+r*v/100*Math.cos(a)).toFixed(1),(cy+r*v/100*Math.sin(a)).toFixed(1)];
   };
-  let s=`<svg viewBox="0 0 400 380" width="100%" style="display:block;margin:0 auto;max-width:420px" role="img" aria-label="五维特质雷达图">`;
-  for(let g=1;g<=5;g++){
-    const pts=Array.from({length:n},(_,i)=>point(i,g*20).join(",")).join(" ");
-    s+=`<polygon points="${pts}" fill="none" stroke="#e3d9cb" stroke-width="1"/>`;
+  let s=`<svg viewBox="0 0 320 320" width="100%" style="display:block;margin:0 auto;max-width:300px" role="img" aria-label="五维特质雷达图">`;
+  for(let g=1;g<=4;g++){
+    const pts=Array.from({length:n},(_,i)=>point(i,g*25).join(",")).join(" ");
+    s+=`<polygon points="${pts}" fill="${g===4?'#faf6ef':'none'}" stroke="#e8ddcd" stroke-width="1"/>`;
   }
   dimNames.forEach((name,i)=>{
     const [x,y]=point(i,100);
-    s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e3d9cb" stroke-width="1"/>`;
-    const [lx,ly]=point(i,124);
-    s+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#5c3c24">${name}</text>`;
+    s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e8ddcd" stroke-width="1"/>`;
+    const [lx,ly]=point(i,126);
+    s+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#6b5540">${name}</text>`;
   });
   const dataPts=dimKey.map((k,i)=>point(i,pct[k]).join(",")).join(" ");
-  s+=`<polygon points="${dataPts}" fill="rgba(123,79,48,0.25)" stroke="#7b4f30" stroke-width="2"/>`;
-  dimKey.forEach((k,i)=>{const [x,y]=point(i,pct[k]);s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#7b4f30"/>`;});
+  s+=`<polygon points="${dataPts}" fill="rgba(123,79,48,0.22)" stroke="#7b4f30" stroke-width="2" stroke-linejoin="round"/>`;
+  dimKey.forEach((k,i)=>{const [x,y]=point(i,pct[k]);s+=`<circle cx="${x}" cy="${y}" r="3" fill="#7b4f30"/>`;});
   s+=`</svg>`;
   return s;
 }
@@ -202,12 +218,35 @@ document.getElementById("submit").onclick = async ()=>{
 
   // 1) 雷达图
   const radarEl = document.getElementById("radar");
-  const radarCode = `radar-beta
-  title 你的明代官员五维特质图
+  const radarCode = `---
+config:
+  theme: base
+  themeVariables:
+    cScale0: "#7b4f30"
+    radar:
+      axisColor: "#e8ddcd"
+      axisStrokeWidth: 1
+      axisLabelFontSize: "12px"
+      graticuleColor: "#e8ddcd"
+      graticuleOpacity: 0.8
+      curveStrokeWidth: 2
+      curveOpacity: 0.22
+  radar:
+    width: 300
+    height: 300
+    marginTop: 26
+    marginBottom: 26
+    marginLeft: 26
+    marginRight: 26
+---
+radar-beta
   axis A["刚直守正"], B["改革务实"], C["调和持稳"], D["疏淡向学"], E["智勇经略"]
   curve me["你的特质"]{${pct.A}, ${pct.B}, ${pct.C}, ${pct.D}, ${pct.E}}
   max 100
-  min 0`;
+  min 0
+  graticule polygon
+  ticks 4
+  showLegend false`;
   let rendered = false;
   if(typeof mermaid !== "undefined" && typeof mermaid.render === "function"){
     try{
@@ -221,12 +260,16 @@ document.getElementById("submit").onclick = async ()=>{
       '<p class="note">（Mermaid 组件未加载或渲染失败，已切换为内置图形，解读与人物匹配不受影响）</p>';
   }
 
-  // 2) 五维特质解读
-  let dimHtml = "<h3>📊 五维特质解读</h3>";
+  // 2) 左栏：五维得分进度条 + 分档解读
+  let dimHtml = "<h3>📊 五维特质得分</h3>";
   [["A",pct.A],["B",pct.B],["C",pct.C],["D",pct.D],["E",pct.E]].forEach(([k,v])=>{
     let tier = 1;
     if(v>=60) tier=0; else if(v>=30) tier=1; else tier=2;
-    dimHtml += `<div class="desc-block"><strong>${dimNames[dimKey.indexOf(k)]}（${v}%）</strong><br>${dimDescLib[k][tier]}</div>`;
+    dimHtml += `<div class="dim-row">
+      <div class="dim-head"><span>${dimNames[dimKey.indexOf(k)]}</span><b>${v}%</b></div>
+      <div class="dim-bar"><i style="width:${v}%"></i></div>
+      <div class="dim-desc">${dimDescLib[k][tier]}</div>
+    </div>`;
   });
   document.getElementById("dim-info").innerHTML = dimHtml;
 
