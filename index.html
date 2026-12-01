@@ -30,7 +30,7 @@ h1{text-align:center;color:#5c3c24}
 .dim-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#a97c55,#7b4f30)}
 .dim-desc{font-size:0.78rem;color:#9a8a76;margin-top:0.32rem;line-height:1.5}
 .radar-cap{font-size:0.78rem;letter-spacing:0.12em;color:#8a7a68;text-align:center;margin-bottom:0.5rem}
-#radar svg{display:block;margin:0 auto;max-width:100%;height:auto}
+#radar svg{display:block;margin:0 auto;max-width:100%;height:auto;overflow:hidden}
 @media(max-width:700px){.result-top{grid-template-columns:1fr}}
 .note{font-size:0.85rem;color:#8a7a68;text-align:center;margin:0.4rem 0 0}
 /* 开始页 */
@@ -224,7 +224,7 @@ config:
     radar:
       axisColor: "#e8ddcd"
       axisStrokeWidth: 1
-      axisLabelFontSize: "12px"
+      axisLabelFontSize: 16
       graticuleColor: "#e8ddcd"
       graticuleOpacity: 0.8
       curveStrokeWidth: 2
@@ -232,10 +232,10 @@ config:
   radar:
     width: 300
     height: 300
-    marginTop: 26
-    marginBottom: 26
-    marginLeft: 26
-    marginRight: 26
+    marginTop: 80
+    marginBottom: 80
+    marginLeft: 80
+    marginRight: 80
 ---
 radar-beta
   axis A["刚直守正"], B["改革务实"], C["调和持稳"], D["疏淡向学"], E["智勇经略"]
