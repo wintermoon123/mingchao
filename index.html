@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>穿越明朝官场，你会是谁？</title>
+<!-- radar-beta 自 Mermaid v11.6.0 起才支持，原 mermaid@10 无法渲染雷达图，故升至 @11 -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+*{box-sizing:border-box;font-family:system-ui, -apple-system, "Microsoft Yahei", sans-serif;}
+body{max-width:800px;margin:2rem auto;padding:0 1rem;color:#222;background:#fbf9f4;line-height:1.6}
+h1{text-align:center;color:#5c3c24}
+.question{margin:1.5rem 0;padding:1rem;background:#fff;border-radius:10px;box-shadow:0 1px 4px #00000010}
+.q-title{font-weight:600;margin-bottom:0.8rem}
+.opt{display:block;margin:0.4rem 0;cursor:pointer;padding:0.4rem;border-radius:6px}
+.opt:hover{background:#f3ede4}
+#submit{padding:0.8rem 2rem;border:none;border-radius:8px;background:#7b4f30;color:#fff;font-size:1rem;cursor:pointer;margin:1rem auto;display:block}
+#result{margin-top:2rem;display:none}
+.radar-box{background:#fff;padding:1rem;border-radius:10px;margin:1rem 0}
+.desc-block{margin:0.8rem 0}
+.match-card{background:#fff;padding:1.2rem;border-radius:10px;margin:1rem 0}
+.note{font-size:0.85rem;color:#8a7a68;text-align:center;margin:0.4rem 0 0}
+</style>
+</head>
+<body>
+<h1>穿越明朝官场，你会是谁？</h1>
+<p style="text-align:center;color:#666">共15题｜五维特质雷达图测试｜仅供娱乐</p>
+<div id="quiz"></div>
+<button id="submit">查看我的大明画像</button>
+<div id="result">
+  <h2>✦ 你的明代官员画像</h2>
+  <div class="radar-box">
+    <div id="radar"></div>
+  </div>
+  <div id="dim-info"></div>
+  <div class="match-card" id="match-info"></div>
+  <p style="text-align:center;color:#777;margin-top:2rem">大明三百年，朝堂风云起落。这张星图只是一面镜子。</p>
+</div>
+
+<script>
+// startOnLoad 必须为 false：雷达图内容在用户提交后才生成。
+// 用 mermaid.render() 手动渲染，避免 .mermaid 元素被标记 data-processed 后
+// 二次提交时雷达图不刷新；同时保证 CDN 不可用时页面其余部分仍可运行。
+if (typeof mermaid !== "undefined") {
+  mermaid.initialize({startOnLoad:false});
+}
+let radarSeq = 0;
+
+const questions = [
+{q:"朝堂出现明显弊政，群臣沉默观望，你的第一反应？",o:["A. 立刻上疏直言，不计代价也要阻止","B. 暗中布局，设计制度慢慢修正弊病","C. 委婉劝谏，找合适时机提醒，不硬碰","D. 知道风气难改，不愿卷入纷争，守好自己本心","E. 走访取证，拿出一套兼顾利弊的可行方案"]},
+{q:"国家遭遇大变、外敌入侵或重大事变，你会？",o:["A. 当众力主抵抗，反对妥协逃跑","B. 统筹钱粮、人事、防务，系统性收拾残局","C. 多方会商，稳妥行事，避免激变","D. 乱世之中，不贪恋权位，保全气节，寄情文史","E. 亲自谋划调度，必要时领兵上阵、镇守一方"]},
+{q:"你做官最核心的追求是？",o:["A. 守气节、秉公心，不欺君、不害民","B. 除旧革新，办成一件利国长远的大政","C. 调和各方矛盾，稳住朝局，护佑良善","D. 明道治学，文章学问重于官位荣禄","E. 保境安民、明断曲直，危难之时可以托国"]},
+{q:"同僚拉你结党站队，卷入派系倾轧？",o:["A. 不结党，是非分明，该弹劾就弹劾","B. 联合志同道合之人，借力完成抱负","C. 尽量中立，和而不同，两边不深交","D. 厌恶党争，有机会就辞官远离漩涡","E. 只论事理对错，不因派系远近取舍"]},
+{q:"公务之外闲暇，你更偏向？",o:["A. 简朴自持，闭门读书自省，少应酬","B. 考察地方民情，研究政策利弊","C. 读书交友，待人宽厚，维持体面分寸","D. 游山、写诗、讲学，享受精神自在","E. 研读兵法刑名，探访民间实情"]},
+{q:"你的主张引来皇帝、权贵猜忌打压？",o:["A. 坦然承受灾祸，求心安，不惧祸","B. 隐忍等待，保全实力，等待再起时机","C. 收敛锋芒，迂回进言，徐徐图之","D. 气节不改，弃官还乡，著书终老","E. 冷静自保，搜集证据，等待机会澄清"]},
+{q:"一桩大案牵扯豪门勋贵，你接手案卷？",o:["A. 不畏权贵，依法据实判罚","B. 周密取证，抓住时机一举根治积弊","C. 权衡轻重，稳妥处置，不掀起大乱","D. 自知阻力巨大，推辞避开这个泥潭","E. 亲自下乡查访，兼顾法理人情，审慎定案"]},
+{q:"皇帝想推行一项劳民伤财的工程，你预判后患很大？",o:["A. 连续上疏死谏，不惜触怒龙颜","B. 呈上替代方案，引导君王改主意","C. 温和提醒，点到为止，不强争","D. 劝谏无效便沉默，只守自己分内事","E. 邀约数名贤臣一同联名上书，增加分量"]},
+{q:"手握举荐选拔人才的权力，优先选？",o:["A. 品行刚直清廉，哪怕不善圆滑","B. 实干强、能担事，适合推行新政","C. 稳重顾大局，善于协调人际关系","D. 学问出众、志趣相投，可以论道","E. 临危有决断，文武可用，危难可靠"]},
+{q:"遇到下属官吏贪腐，但对方盘根错节？",o:["A. 坚决弹劾，除恶务尽","B. 梳理制度漏洞，从根源堵住贪腐空间","C. 循序渐进，慢慢整顿，避免动荡","D. 不愿深陷斗争，独善其身","E. 暗中核查，掌握证据，择机处置"]},
+{q:"君主性格多疑，喜怒无常，你上奏的分寸是？",o:["A. 理直气壮，该说的话一句不减","B. 说话讲究策略，以大局为先，藏锋芒","C. 言辞委婉，多顺着君主情绪引导","D. 不愿伺候，萌生归乡之意","E. 分清轻重，军国大事必言，小事不多嘴"]},
+{q:"地方发生灾荒，国库紧张，救灾资源不足？",o:["A. 上书请减免赋税，为民力争","B. 规划长效救灾、仓储制度，防以后再灾","C. 多方筹措，安抚流民，优先稳住秩序","D. 尽力做好自己辖区分内救济，不多揽事","E. 一边救灾一边弹压动乱，防止民变"]},
+{q:"你有机会入内阁/进入权力核心，但是要妥协一部分原则？",o:["A. 绝不妥协底线，宁可不入","B. 接受必要妥协，换取机会推行大事","C. 谨慎权衡，只做力所能及的调和","D. 根本不想进中枢，压力太大","E. 若能安定社稷，则可以适度周旋"]},
+{q:"后世评价，你更愿意留下哪一种名声？",o:["A. 一代直臣，气节千古","B. 治世能臣，改革兴邦","C. 长者贤臣，稳住社稷","D. 文人高士，风流留文","E. 文武双全，救时安民"]},
+{q:"如果可以选择人生结局，你更接受？",o:["A. 直言获罪，身虽死而名节长存","B. 功业已成，身后毁誉相伴","C. 平稳终老，保全家族与贤才","D. 早早抽身，在山水书卷中度完余生","E. 戎马守土，为国捍御边疆"]}
+];
+const charLib = [
+{name:"方孝孺",tag:"A",desc:"坚守道义纲常，宁死不屈，气节万古。",ref:"王恕、杨涟"},
+{name:"刘基（刘伯温）",tag:"E,B",desc:"谋略过人，能谋天下，明断利弊。",ref:"杨荣"},
+{name:"宋濂",tag:"D,C",desc:"一代文宗，忠厚儒臣，以文教立身。",ref:"杨慎"},
+{name:"李善长",tag:"B,C",desc:"开国辅政，制度规划，搭建王朝根基。",ref:"夏原吉"},
+{name:"齐泰",tag:"A,E",desc:"建文忠臣，力主削藩，为国尽忠。",ref:"卢象升"},
+{name:"夏原吉",tag:"B,C",desc:"大明理财名臣，忍辱负重，支撑国家财政。",ref:"徐阶"},
+{name:"杨士奇",tag:"C,B",desc:"仁宣之治的基石，内阁老成之人，委婉护贤。",ref:"杨溥、李贤"},
+{name:"杨荣",tag:"E,C",desc:"机敏善断，随征北疆，善于临机处置。",ref:"刘基"},
+{name:"杨溥",tag:"C,D",desc:"沉静持重，牢狱不改其志，忠厚长者。",ref:"杨士奇、李东阳"},
+{name:"解缙",tag:"A,D",desc:"才华盖世，性情刚直，不善藏锋，文名赫赫。",ref:"方孝孺"},
+{name:"于谦",tag:"A,E",desc:"救时名臣，土木之变，挺身守住京师。",ref:"卢象升"},
+{name:"王翱",tag:"A,C",desc:"刚正清廉，铨选公正，稳重自持的吏部重臣。",ref:"王恕"},
+{name:"李贤",tag:"B,C",desc:"历经夺门风波，沉稳理政，匡正朝局弊病。",ref:"夏原吉、杨士奇"},
+{name:"王恕",tag:"A",desc:"成化第一直臣，屡屡上疏，弹劾权贵。",ref:"海瑞、杨涟"},
+{name:"丘濬",tag:"B,D",desc:"学问深厚，重视经世，著书立说、谋划国策。",ref:"张居正"},
+{name:"刘大夏",tag:"A,E",desc:"清廉敢言，爱惜民力，能治地方军务。",ref:"于谦"},
+{name:"王阳明（王守仁）",tag:"E,D",desc:"知行合一，讲学、平叛、治地方，通才。",ref:"孙承宗"},
+{name:"李东阳",tag:"C,D",desc:"刘瑾乱政之时，隐忍周旋，夹缝保全善类。",ref:"杨溥"},
+{name:"唐寅（唐伯虎）",tag:"D",desc:"天资高绝，看透官场，放浪自守，不恋仕途。",ref:"宋濂、杨慎"},
+{name:"海瑞",tag:"A",desc:"刚峰直臣，清廉至极，敢直言批评君王，为民发声。",ref:"王恕、杨涟"},
+{name:"徐阶",tag:"B,C",desc:"隐忍多年，除掉严嵩，保全朝局，善于谋身谋国。",ref:"夏原吉、李贤"},
+{name:"戚继光",tag:"E",desc:"治军名将，扫平倭患，保东南海疆安宁。",ref:"杨荣"},
+{name:"杨慎",tag:"D,A",desc:"状元才子，大礼议获罪流放，诗文传世。",ref:"唐寅、宋濂"},
+{name:"张居正",tag:"B",desc:"改革舵手，一条鞭法、考成法，力挽疲弊王朝。",ref:"丘濬"},
+{name:"申时行",tag:"C",desc:"首辅和事人，调和君臣矛盾，求安稳息纷争。",ref:"杨士奇、李贤"},
+{name:"袁可立",tag:"A,E",desc:"刚直而不鲁莽，海防经略，文武兼资。",ref:"于谦"},
+{name:"杨涟",tag:"A",desc:"东林忠烈，弹劾魏忠贤，殉道而死。",ref:"海瑞、方孝孺"},
+{name:"孙承宗",tag:"E,D",desc:"帝师、经略辽东，知兵好文，忠义老成。",ref:"王阳明"},
+{name:"卢象升",tag:"A,E",desc:"明末悍臣，文武兼备，力战殉国。",ref:"于谦、齐泰"},
+{name:"史可法",tag:"A,C",desc:"南明孤臣，坚守扬州，以身殉社稷。",ref:"王翱"}
+];
+const dimNames = ["刚直守正","改革务实","调和持稳","疏淡向学","智勇经略"];
+const dimKey = ["A","B","C","D","E"];
+const dimDescLib = {
+A:["重道义、敢直言，不愿妥协底线，容易成为直臣、谏臣；风险是容易遭排挤。","有原则，但懂得审时度势，不会一味硬刚。","优先保全自身，很少公开强争。"],
+B:["希望改变积弊，擅长谋划制度、落地大政，属于能臣、改革者。","愿意优化局部，但不倾向大刀阔斧的革新。","偏向守旧，不喜欢动荡变革。"],
+C:["擅长周旋各方、保护同僚、稳住朝局，是朝堂“缓冲者”。","懂得人情分寸，但不会刻意做和事佬。","厌恶折中，不愿意平衡各方矛盾。"],
+D:["精神重心在学问、诗文、心性，仕途只是人生的一段经历，容易向往归隐。","爱好读书，但是依然愿意承担政务责任。","目标集中在功业权位，文辞山水只是闲暇点缀。"],
+E:["临事有决断，能理政、能御敌，文武兼备，适合边防、平乱、大案。","遇事冷静，具备一定应急判断能力。","不喜欢复杂危机、军务、高风险任务。"]
+};
+
+function renderQuiz(){
+  const wrap = document.getElementById("quiz");
+  questions.forEach((item,idx)=>{
+    const div = document.createElement("div");div.className="question";
+    let html = `<div class="q-title">${idx+1}. ${item.q}</div>`;
+    item.o.forEach((opt,oi)=>{
+      html += `<label class="opt"><input type="radio" name="q${idx}" value="${dimKey[oi]}" required> ${opt}</label>`;
+    });
+    div.innerHTML = html; wrap.appendChild(div);
+  })
+}
+
+// 内置 SVG 雷达图：Mermaid CDN 不可达或 radar-beta 渲染失败时的降级方案，
+// 保证离线 / 弱网环境下结果页依然完整可用。
+function fallbackRadar(pct){
+  const cx=200, cy=190, r=115, n=5;
+  const point=(i,v)=>{
+    const a=-Math.PI/2 + i*2*Math.PI/n;
+    return [(cx+r*v/100*Math.cos(a)).toFixed(1),(cy+r*v/100*Math.sin(a)).toFixed(1)];
+  };
+  let s=`<svg viewBox="0 0 400 380" width="100%" style="display:block;margin:0 auto;max-width:420px" role="img" aria-label="五维特质雷达图">`;
+  for(let g=1;g<=5;g++){
+    const pts=Array.from({length:n},(_,i)=>point(i,g*20).join(",")).join(" ");
+    s+=`<polygon points="${pts}" fill="none" stroke="#e3d9cb" stroke-width="1"/>`;
+  }
+  dimNames.forEach((name,i)=>{
+    const [x,y]=point(i,100);
+    s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e3d9cb" stroke-width="1"/>`;
+    const [lx,ly]=point(i,124);
+    s+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="#5c3c24">${name}</text>`;
+  });
+  const dataPts=dimKey.map((k,i)=>point(i,pct[k]).join(",")).join(" ");
+  s+=`<polygon points="${dataPts}" fill="rgba(123,79,48,0.25)" stroke="#7b4f30" stroke-width="2"/>`;
+  dimKey.forEach((k,i)=>{const [x,y]=point(i,pct[k]);s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#7b4f30"/>`;});
+  s+=`</svg>`;
+  return s;
+}
+
+document.getElementById("submit").onclick = async ()=>{
+  const ans = {};
+  for(let i=0;i<15;i++){
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    if(!sel){alert(`请完成第${i+1}题`);return;}
+    ans[i]=sel.value;
+  }
+  let score={A:0,B:0,C:0,D:0,E:0};
+  Object.values(ans).forEach(k=>score[k]++);
+  const pct = {
+    A:Math.round(score.A/15*100),
+    B:Math.round(score.B/15*100),
+    C:Math.round(score.C/15*100),
+    D:Math.round(score.D/15*100),
+    E:Math.round(score.E/15*100)
+  };
+
+  // 1) 雷达图
+  const radarEl = document.getElementById("radar");
+  const radarCode = `radar-beta
+  title 你的明代官员五维特质图
+  axis A["刚直守正"], B["改革务实"], C["调和持稳"], D["疏淡向学"], E["智勇经略"]
+  curve me["你的特质"]{${pct.A}, ${pct.B}, ${pct.C}, ${pct.D}, ${pct.E}}
+  max 100
+  min 0`;
+  let rendered = false;
+  if(typeof mermaid !== "undefined" && typeof mermaid.render === "function"){
+    try{
+      const out = await mermaid.render("ming-radar-"+(++radarSeq), radarCode);
+      radarEl.innerHTML = out.svg;
+      rendered = true;
+    }catch(err){ console.warn("Mermaid radar render failed:", err); }
+  }
+  if(!rendered){
+    radarEl.innerHTML = fallbackRadar(pct) +
+      '<p class="note">（Mermaid 组件未加载或渲染失败，已切换为内置图形，解读与人物匹配不受影响）</p>';
+  }
+
+  // 2) 五维特质解读
+  let dimHtml = "<h3>📊 五维特质解读</h3>";
+  [["A",pct.A],["B",pct.B],["C",pct.C],["D",pct.D],["E",pct.E]].forEach(([k,v])=>{
+    let tier = 1;
+    if(v>=60) tier=0; else if(v>=30) tier=1; else tier=2;
+    dimHtml += `<div class="desc-block"><strong>${dimNames[dimKey.indexOf(k)]}（${v}%）</strong><br>${dimDescLib[k][tier]}</div>`;
+  });
+  document.getElementById("dim-info").innerHTML = dimHtml;
+
+  // 3) 人物匹配
+  const arr = [
+    {k:"A",v:score.A},{k:"B",v:score.B},{k:"C",v:score.C},
+    {k:"D",v:score.D},{k:"E",v:score.E}
+  ].sort((a,b)=>b.v-a.v);
+  const top1 = arr[0], top2 = arr[1];
+  const diff = top1.v - top2.v;
+  let targetChar = null;
+  if(diff <= 2){
+    // 双主维：两种顺序都尝试，避免因人物库标签书写顺序不同而漏配
+    const pair1 = `${top1.k},${top2.k}`;
+    const pair2 = `${top2.k},${top1.k}`;
+    targetChar = charLib.find(c=>c.tag===pair1)
+              || charLib.find(c=>c.tag===pair2)
+              || charLib.find(c=>c.tag===top1.k);
+  }else{
+    targetChar = charLib.find(c=>c.tag===top1.k);
+  }
+  if(!targetChar) targetChar = charLib.find(c=>c.tag===top1.k) || charLib[0];
+  const matchHtml = `
+    <h3>📜 匹配人物</h3>
+    <p><strong>【主人物：${targetChar.name}】</strong></p>
+    <p>${targetChar.desc}</p>
+    <p>气质相近参考：${targetChar.ref}</p>
+  `;
+  document.getElementById("match-info").innerHTML = matchHtml;
+
+  document.getElementById("result").style.display="block";
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+};
+renderQuiz();
+</script>
+</body>
+</html>
